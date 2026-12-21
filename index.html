@@ -292,7 +292,7 @@ button,input,select{scroll-margin-block:50px}
 .ffoot button{color:var(--on-accent);font-weight:600}
 #actives-p .active::after{display:none}
 @media(max-width:960px){.filter-title{display:none}.filters{border-radius:18px 18px 0 0}.ffoot{z-index:3}}
-.cards{gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr))}
+.cards{gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .card,.card.sel{border-radius:var(--radius);padding:var(--gap);gap:12px;box-shadow:var(--lift)}
 .card.is-new{border-color:var(--line);box-shadow:inset 3px 0 var(--accent),var(--lift)}
 .card:focus-within,.card:hover{border-color:var(--accent)}
@@ -329,7 +329,10 @@ button,input,select{scroll-margin-block:50px}
 .tablebox td:nth-child(7){font-weight:600;font-variant-numeric:tabular-nums}
 .tablebox td select{background:var(--surface);min-height:34px}
 @media(min-width:761px) and (max-width:1220px){
-  .tablebox th,.tablebox td{padding:9px 5px;white-space:normal;overflow-wrap:anywhere}
+  .tablebox th,.tablebox td{padding:9px 6px;white-space:normal;overflow-wrap:normal}
+  .tablebox td.t,.tablebox td.e{overflow-wrap:break-word}
+  .tablebox td:nth-child(8){min-width:94px}
+  .tablebox td:nth-child(5),.tablebox td:nth-child(6){min-width:62px}
   td.t{min-width:145px}td.e{min-width:85px}td.v,td.src{min-width:68px}
   .tablebox td:nth-child(7){min-width:88px}
   .tablebox td select{max-width:114px}
@@ -364,7 +367,7 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
 @media(max-width:760px){
   :root{--gap:12px}
   .top{display:grid;grid-template-columns:1fr auto;gap:6px}
-  .top>div:first-child{display:contents}
+  .top>div:first-child{display:contents!important}
   .top h1{font-size:21px;gap:7px}
   .top h1 .ic{width:30px;height:30px;padding:5px}
   #maj,.demo{grid-column:1/-1;grid-row:2;font-size:12px}
@@ -382,6 +385,10 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
 }
 @media(max-width:420px){.status{grid-template-columns:1fr 1fr}.facts{padding:9px 7px;column-gap:5px}.facts dd{font-size:13px}}
 @media(max-width:360px){.top h1 .ic{display:none}.top h1{font-size:19px}.top{grid-template-columns:1fr auto}.rbar .right label{font-size:12px}.theme button{padding:2px}.rbar .right select{max-width:132px}}
+.tablebox td{word-break:normal}
+.tablebox th{overflow-wrap:normal}
+@media(min-width:761px) and (max-width:960px){.tablebox{max-height:calc(100dvh - 154px)}}
+@media(max-width:760px){.tile:not(button){flex:1 0 100%;white-space:normal}.tile:not(button) span{white-space:normal}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -741,7 +748,7 @@ function rendreTuiles(base){
     +T('rel',rel,'à relancer','à relancer',rel?'hot':'')+T('ent',ent,'entretien'+(ent>1?'s':'')+' en cours','entretien'+(ent>1?'s':''))
     +T('semaine',semaine,'candidatures ces 7 derniers jours','candidatures (7 j)');
   $('tiles').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tuile=tuile===b.dataset.t?'':b.dataset.t;limite=PAGE;rendre();
-    $('count').scrollIntoView({behavior:'smooth',block:'start'})})}
+    $('count').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})})}
 
 function chips(id,valeurs,sel,compte,lib){
   $(id).innerHTML=valeurs.filter(v=>compte.get(v)||sel.includes(v)).map(v=>
@@ -848,7 +855,7 @@ function ligne(o,x,dejaIci){
 function rendre(){
   // Le rendu remplace les contrôles. Retrouver la commande au clavier par ses attributs.
   const avant=document.activeElement;
-  const cle=avant.closest('#tabs a')?'#tabs a[aria-current]':
+  const cle=avant.id==='pickall'?'#pickall':avant.closest('#tabs a')?'#tabs a[aria-current]':
     ['t','g','v','k','pick','act','id','s','view','bulk','m','to'].filter(k=>avant.dataset[k]!=null)
       .map(k=>'[data-'+k+'="'+CSS.escape(avant.dataset[k])+'"]').join('');
   rendreOnglets();

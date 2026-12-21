@@ -1,6 +1,6 @@
 {
-  "name": "Offres Lyon",
-  "short_name": "Offres Lyon",
+  "name": "Offres Lyon (test)",
+  "short_name": "Offres Lyon (test)",
   "description": "Suivi des offres d'emploi à Lyon",
   "lang": "fr",
   "start_url": "./#julien",

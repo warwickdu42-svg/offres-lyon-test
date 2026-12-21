@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><base target="_blank">
+<meta name="robots" content="noindex">
 <title>Offres Lyon</title>
 <link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -254,8 +255,12 @@ footer{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padd
 @media (prefers-reduced-motion:no-preference){.chip,.st,.tile{transition:background .12s,border-color .12s}}
 [hidden]{display:none!important}
 body{margin:0}
+#mode-test{position:sticky;top:0;z-index:90;background:#ffd34e;color:#191600;text-align:center;font:bold 14px/20px system-ui,sans-serif;padding:calc(6px + env(safe-area-inset-top,0px)) 6px 6px}
+html:has(#mode-test:not([hidden])){scroll-padding-top:calc(36px + env(safe-area-inset-top,0px))}
+@media(min-width:961px){#mode-test:not([hidden]) ~ * .filters{top:calc(44px + env(safe-area-inset-top,0px));max-height:calc(100vh - 56px - env(safe-area-inset-top,0px))}}
 </style>
 </head><body>
+<div id="mode-test" hidden>Mode test : rien n'est enregistré</div>
 
 <div class="wrap">
   <header class="top">
@@ -338,13 +343,16 @@ body{margin:0}
 <div id="toast" class="toast" hidden role="status"><span id="toast-t"></span><button type="button" id="toast-u">Annuler</button></div>
 
 <script>
+const MODE_TEST = true;
+document.getElementById('mode-test').hidden=!MODE_TEST;
 /* ===================== Données et stockage (Google Sheet via Apps Script) ===================== */
-const CLE_PREF='offres-lyon-pref-v1';
+const CLE_PREF='offres-lyon-test-pref-v1';
 const lire=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}};
 const ecrire=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 const API='https://script.google.com/macros/s/AKfycbwTiKUyuwdGx1oQRB1yazYKSZPn0QaQUQlbOC07P4_Fx8WKIHmWDmV0MtWiyAZf_73u3g/exec';
 // Appels sans cookies Google : marche même avec plusieurs comptes Google connectés
 const appel=async(fn,...args)=>{
+  if(MODE_TEST && fn==='appliquer')return;
   const r=fn==='appliquer'
     ?await fetch(API,{method:'POST',body:args[0],headers:{'Content-Type':'text/plain;charset=utf-8'},credentials:'omit',redirect:'follow'})
     :await fetch(API+'?api='+(fn==='getDonnees'?'donnees':'etat')+'&t='+Date.now(),{credentials:'omit',redirect:'follow'});
@@ -356,16 +364,16 @@ function differences(){const ops=[];for(const t of ['st','mem','arr']){const a=B
   for(const k in a)if(!(k in b))ops.push({t,k,v:null})}return ops}
 const Store={
   async charger(){return JSON.parse(await appel('getDonnees'))},
-  enregistrer(){const ops=differences();if(!ops.length)return;BASE=copie(ETAT);
+  enregistrer(){if(MODE_TEST)return;const ops=differences();if(!ops.length)return;BASE=copie(ETAT);
     envoi=envoi.then(()=>appel('appliquer',JSON.stringify(ops))).catch(()=>{
       bandeau('Le dernier changement n’a pas pu être enregistré. Vérifie ta connexion : la page va se recharger.');setTimeout(()=>location.reload(),4000)})}
 };
 function bandeau(t){$('demo').textContent=t;$('demo').hidden=!t}
 // Récupère les changements faits par les autres (toutes les 2 minutes et au retour sur la page)
-async function synchroniser(){if(document.hidden||!BASE)return;await envoi;
+async function synchroniser(){if(MODE_TEST||document.hidden||!BASE)return;await envoi;
   try{const e=JSON.parse(await appel('getEtat'));if(differences().length)return;
     if(JSON.stringify(e)!==JSON.stringify(BASE)){ETAT=e;['st','mem','arr'].forEach(k=>ETAT[k]=ETAT[k]||{});BASE=copie(ETAT);rendre()}}catch(err){}}
-setInterval(synchroniser,120000);document.addEventListener('visibilitychange',synchroniser);
+if(!MODE_TEST){setInterval(synchroniser,120000);document.addEventListener('visibilitychange',synchroniser);}
 
 const STATUTS=[
   {id:'nouveau',nom:'Nouveau'},{id:'interesse',nom:'Intéressé ⭐'},{id:'postule',nom:'Postulé'},
@@ -770,7 +778,7 @@ $('tabs').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');
 /* Copie locale (IndexedDB) : la page s'affiche tout de suite avec les offres du dernier passage,
    puis se met à jour en arrière-plan avec la version du Google Sheet. */
 const Cache=(()=>{
-  const ouvrirDb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('offres-lyon',1);
+  const ouvrirDb=()=>new Promise((ok,ko)=>{const r=indexedDB.open('offres-lyon-test',1);
     r.onupgradeneeded=()=>r.result.createObjectStore('c');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)});
   return{
     async lire(){try{const db=await ouvrirDb();return await new Promise(ok=>{const q=db.transaction('c').objectStore('c').get('donnees');
@@ -793,12 +801,14 @@ const _enregistrer=Store.enregistrer;Store.enregistrer=function(){if(depuisCache
     if(D){afficherMaj(D,false);bandeau('Pas de connexion : offres du dernier passage affichées, les changements ne seront peut-être pas enregistrés.')}
     else{$('out').innerHTML='<div class="empty">Les offres n’ont pas pu être chargées. Recharge la page.</div>';$('maj').textContent='Données indisponibles'}
     return}
-  Cache.ecrire(d);
+  // En test, isoler l’état affiché avant toute interaction pendant l’ouverture de la base.
+  Cache.ecrire(MODE_TEST ? {...d,etat:copie(d.etat||{})} : d);
   const premier=!D;
   D=d;if(premier)vue=PREF.vue||'cards';
   if(premier){prendreEtat(d.etat);afficherMaj(D,false);ouvrir();return}
   // Des changements faits pendant l'affichage de la copie : on attend qu'ils soient enregistrés puis on relit l'état
-  if(modifPendantCache){await envoi;try{prendreEtat(JSON.parse(await appel('getEtat')))}catch(e){prendreEtat(d.etat)}}
+  if(MODE_TEST && modifPendantCache)prendreEtat(ETAT); // Garder les clics locaux pendant l’actualisation.
+  else if(modifPendantCache){await envoi;try{prendreEtat(JSON.parse(await appel('getEtat')))}catch(e){prendreEtat(d.etat)}}
   else prendreEtat(d.etat);
   depuisCache=false;afficherMaj(D,false);
   if(!D.listes.some(l=>l.id===liste)&&liste!=='atrier')ouvrir();else rendre();

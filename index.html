@@ -260,6 +260,18 @@ body{padding-top:0}
 .field,.chip,.sel,.seg,.st,.menu>button,.more-btn,td select,.assign button{border-color:var(--control)}
 button,input,select{scroll-margin-block:50px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.top{align-items:center}
+.top h1{display:flex;align-items:center;gap:10px;font-size:26px;letter-spacing:-.035em}
+.top h1 .ic{background:var(--accent);color:var(--on-accent);padding:7px;width:36px;height:36px;border-radius:10px}
+.theme{display:flex;padding:3px;background:var(--surface);border:1px solid var(--line);border-radius:11px}
+.theme button{border:0;border-radius:var(--small);background:none;width:38px;height:36px;cursor:pointer;color:var(--muted)}
+.theme button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.demo{flex-basis:100%}
+.tabs a{min-height:44px;display:flex;align-items:center;gap:8px}
+.tabs a[aria-current=page]{color:var(--accent)}
+.tabs .n{padding:2px 7px;background:var(--surface);border-radius:6px;line-height:1.4;font-variant-numeric:tabular-nums}
+.tabs a[aria-current] .n{background:var(--accent);color:var(--on-accent)}
+.tabs a:focus-visible,.seg button:focus-visible,.tile:focus-visible{outline-offset:-3px}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -380,8 +392,13 @@ SOFTWARE.
 <div class="wrap">
   <header class="top">
     <div style="display:flex;flex-direction:column;gap:4px">
-      <h1>Offres Lyon</h1>
+      <h1><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Offres Lyon</h1>
       <p id="maj">Chargement…</p>
+    </div>
+    <div class="theme" role="group" aria-label="Thème">
+      <button type="button" data-mode="auto" title="Automatique" aria-label="Automatique"><svg class="ic" aria-hidden="true"><use href="#i-monitor"/></svg></button>
+      <button type="button" data-mode="light" title="Clair" aria-label="Clair"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
+      <button type="button" data-mode="dark" title="Sombre" aria-label="Sombre"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
     <p class="demo" id="demo" hidden></p>
   </header>
@@ -500,6 +517,18 @@ const JOUR=864e5;
 const PAGE=matchMedia('(max-width:760px)').matches?30:60;
 let D=null, ETAT=null, liste='julien', limite=PAGE, vue='cards', tuile='', depuis={}, annul=null;
 const PREF=lire(CLE_PREF,{filtres:{},vus:{},vue:'cards'});
+
+function afficherTheme(){
+  const mode=PREF.theme||'auto';
+  document.documentElement.dataset.theme=mode;
+  document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
+  document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
+}
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  PREF.theme=b.dataset.mode;ecrire(CLE_PREF,PREF);afficherTheme()
+});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',afficherTheme);
+afficherTheme();
 
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();

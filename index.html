@@ -389,6 +389,39 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
 .tablebox th{overflow-wrap:normal}
 @media(min-width:761px) and (max-width:960px){.tablebox{max-height:calc(100dvh - 154px)}}
 @media(max-width:760px){.tile:not(button){flex:1 0 100%;white-space:normal}.tile:not(button) span{white-space:normal}}
+/* Navigation des listes */
+:root{--rail:#112341;--rail-text:#d4e4ff;--rail-active:#275ece;--gutter:clamp(16px,1.65vw,32px);--rail-width:clamp(190px,15vw,244px);--test-height:calc(32px + env(safe-area-inset-top,0px))}
+.brand,.rail-label,.lyon,#list-title,.initial{display:none}
+.mobile-brand{display:flex;align-items:center;gap:8px}
+#mode-test{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));background:#ffda78;color:#382600}
+@media(min-width:1150px){
+  body{padding-left:0;padding-right:0}
+  #mode-test{margin-inline:0}
+  .wrap{margin:0 auto 0 var(--rail-width);padding:24px var(--gutter);gap:20px;max-width:1980px}
+  .rail{position:fixed;inset:0 auto 0 0;z-index:25;width:var(--rail-width);background:var(--rail);color:white;display:flex;flex-direction:column;overflow:auto;scrollbar-width:thin}
+  #mode-test:not([hidden])~.wrap .rail{top:var(--test-height)}
+  .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.7px;padding:27px 16px}
+  .brand .ic{width:34px;height:34px;background:#a5d9ff;color:var(--rail);border-radius:11px;padding:6px}
+  .rail-label{display:block;color:#a8bedf;letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700;padding:18px 22px 10px}
+  .tabs{flex-direction:column;gap:6px;overflow:visible;border:0;padding:0 12px 24px}
+  .tabs a,.tabs a.tri{padding:9px 10px;border:0;margin:0;color:var(--rail-text);border-radius:10px;overflow-wrap:anywhere;min-height:50px;gap:8px;font-size:14px}
+  .tabs a:hover{background:#20395e;color:white}
+  .tabs a[aria-current=page]{background:var(--rail-active);color:white}
+  .tabs a:focus-visible{outline-color:white}
+  .tabs a .initial{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:#c8dcff;color:#173564;font-size:13px;font-weight:700}
+  .tabs a:nth-child(2n) .initial{background:#dbd1ff}
+  .tabs a:nth-child(3n) .initial{background:#a6e6d5}
+  .tabs a.tri .initial{background:#ffda9d}
+  .tabs a .n,.tabs a[aria-current] .n,.tabs .tri .n{margin-left:auto;background:#ffffff14;color:inherit;font-weight:600;padding:3px 6px}
+  .lyon{display:block;margin-top:auto;width:100%;flex:none}
+  .mobile-brand{display:none}#list-title{display:inline}
+  .top h1{font-size:clamp(28px,2.4vw,36px);line-height:1.15}
+  .top p#maj{font-size:13px}
+  .main{grid-template-columns:minmax(0,1fr) clamp(230px,18vw,290px);gap:var(--gutter)}
+  .results{grid-column:1;grid-row:1}
+  .filters{grid-column:2;grid-row:1}
+}
+@media(max-width:1149px){.rail{min-width:0}.tabs{gap:4px}.tabs a[aria-current=page]{background:var(--accent-soft);border-radius:9px 9px 0 0}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -509,7 +542,7 @@ SOFTWARE.
 <div class="wrap">
   <header class="top">
     <div style="display:flex;flex-direction:column;gap:4px">
-      <h1><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Offres Lyon</h1>
+      <h1><span class="mobile-brand"><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Offres Lyon</span><span id="list-title">Offres Lyon</span></h1>
       <p id="maj">Chargement…</p>
     </div>
     <div class="theme" role="group" aria-label="Thème">
@@ -520,7 +553,20 @@ SOFTWARE.
     <p class="demo" id="demo" hidden></p>
   </header>
 
-  <nav class="tabs" id="tabs" aria-label="Listes"></nav>
+  <div class="rail">
+    <div class="brand"><svg class="ic" aria-hidden="true"><use href="#i-briefcase-business"/></svg>Offres Lyon</div>
+    <div class="rail-label">Mes listes</div>
+    <nav class="tabs" id="tabs" aria-label="Listes"></nav>
+    <svg class="lyon" viewBox="0 0 240 235" aria-hidden="true" fill="none">
+      <circle cx="153" cy="72" r="44" fill="#ffb987"/>
+      <path d="M0 94Q54 69 95 94T240 81V235H0" fill="#344e81"/>
+      <path fill="#233c68" d="M0 103h22V86h8V63l3-7 3 7v12l11-8 12 8V62l3-7 3 7v25h13v9h24v10h9v16h66V99h10V67l6-31 6 31v42h8V85h16v16h17v121H0"/>
+      <path fill="#49669a" d="M0 150v-27h16v-10l13-8 13 8v22h8v-14h26v12h17v-10h21v-8h12v18h12v-8l13-7 13 7v17h14v-25h10v16h28v-22h24v78H0"/>
+      <path stroke="#a3bcea" stroke-width="2" d="M0 149h240M0 156h240M33 176V131m170 45v-45M0 146l33-14q86 30 170 0l37 14"/>
+      <path stroke="#7798cf" stroke-width="6" d="M0 166h240m-221 16h92m24 0h105M0 200h65m16 0h101m-63 17h121"/>
+      <path stroke="#ffd19e" stroke-width="3" d="M142 166h23m-30 16h24m-12 18h23m-33 17h19"/>
+    </svg>
+  </div>
   <section class="tiles" id="tiles" aria-label="Suivi"></section>
 
   <div class="main">
@@ -730,10 +776,11 @@ function estNouveau(o){const ref=depuis[liste];const arr=ETAT.arr[liste+'|'+o.id
   return (arr&&arr>ref)||(o.recu&&o.recu>=ref.slice(0,10)&&!ETAT.st[liste+'|'+o.id])}
 
 function rendreOnglets(){
+  $('list-title').textContent=liste==='atrier'?'Offres à trier':'Offres de '+nomListe(liste);
   const tous=[...D.listes.map(l=>l.id),'atrier'];
   $('tabs').innerHTML=tous.map(id=>{
     const n=offresListe(id).filter(o=>VISIBLES.includes(statutDe(o,id).s)).length;
-    return `<a href="#${id}" class="${id==='atrier'?'tri':''}" ${id===liste?'aria-current="page"':''}>${esc(nomListe(id))} <span class="n">${n}</span></a>`}).join('')}
+    return `<a href="#${id}" class="${id==='atrier'?'tri':''}" ${id===liste?'aria-current="page"':''}><span aria-hidden="true" class="initial">${id==='atrier'?'↳':esc(nomListe(id).slice(0,1).toUpperCase())}</span>${esc(nomListe(id))} <span class="n">${n}</span></a>`}).join('')}
 
 function rendreTuiles(base){
   const avec=base.map(o=>[o,statutDe(o,liste)]);

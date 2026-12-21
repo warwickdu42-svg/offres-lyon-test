@@ -319,6 +319,21 @@ button,input,select{scroll-margin-block:50px}
 .menu #pop button:focus-visible{outline-offset:-3px}
 .sline{gap:9px}
 .stmeta{font-size:12px}
+.seg button{display:inline-flex;align-items:center;gap:6px;min-height:36px;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.seg .ic{width:16px;height:16px}
+.tablebox{border-radius:var(--radius);box-shadow:var(--lift);max-height:calc(100dvh - 110px)}
+.tablebox th{background:var(--accent-soft);color:var(--ink);z-index:1;letter-spacing:.025em}
+.tablebox td{vertical-align:middle;line-height:1.4}
+.tablebox tr:not(.sel):hover td{background:var(--bg)}
+.tablebox td:nth-child(7){font-weight:600;font-variant-numeric:tabular-nums}
+.tablebox td select{background:var(--surface);min-height:34px}
+@media(min-width:761px) and (max-width:1220px){
+  .tablebox th,.tablebox td{padding:9px 5px;white-space:normal;overflow-wrap:anywhere}
+  td.t{min-width:145px}td.e{min-width:85px}td.v,td.src{min-width:68px}
+  .tablebox td:nth-child(7){min-width:88px}
+  .tablebox td select{max-width:114px}
+}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -503,8 +518,8 @@ SOFTWARE.
             <option value="ville">Ville (A → Z)</option>
           </select>
           <div class="seg view" role="group" aria-label="Affichage">
-            <button type="button" data-view="cards" aria-pressed="true">Cartes</button>
-            <button type="button" data-view="table" aria-pressed="false">Tableau</button>
+            <button type="button" data-view="cards" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-layout-grid"/></svg> Cartes</button>
+            <button type="button" data-view="table" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Tableau</button>
           </div>
         </div>
       </div>
@@ -803,7 +818,7 @@ function rendre(){
   if(!n){$('out').innerHTML=`<div class="empty">${liste==='atrier'&&!base.length?'Rien à trier : toutes les offres ont trouvé leur liste.':'Aucune offre ne correspond. Retire un filtre ou clique sur « Réinitialiser les filtres ».'}</div>`}
   else if(vue==='table'&&matchMedia('(min-width:761px)').matches){
     const tout=vis.length&&vis.every(([o])=>SEL.has(o.id));
-    $('out').innerHTML=`<div class="tablebox"><table><thead><tr><th><input type="checkbox" class="pick" id="pickall" aria-label="Sélectionner toutes les offres affichées" ${tout?'checked':''}></th><th>Intitulé</th><th>Entreprise</th><th>Ville</th><th>Contrat</th><th>Heures</th><th>€ brut / mois</th><th>Publiée</th><th>Site</th><th>${liste==='atrier'?'Attribuer':'Statut'}</th></tr></thead><tbody>${vis.map(([o,x])=>ligne(o,x,deja(o,x))).join('')}</tbody></table></div>`}
+    $('out').innerHTML=`<div class="tablebox" tabindex="0" role="region" aria-label="Tableau des offres"><table><thead><tr><th><input type="checkbox" class="pick" id="pickall" aria-label="Sélectionner toutes les offres affichées" ${tout?'checked':''}></th><th>Intitulé</th><th>Entreprise</th><th>Ville</th><th>Contrat</th><th>Heures</th><th>€ brut / mois</th><th>Publiée</th><th>Site</th><th>${liste==='atrier'?'Attribuer':'Statut'}</th></tr></thead><tbody>${vis.map(([o,x])=>ligne(o,x,deja(o,x))).join('')}</tbody></table></div>`}
   else $('out').innerHTML=`<div class="cards">${vis.map(([o,x])=>carte(o,x,deja(o,x))).join('')}</div>`;
   $('more').hidden=n<=limite;
   document.querySelectorAll('.seg.view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===vue));

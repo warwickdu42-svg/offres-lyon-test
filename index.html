@@ -465,6 +465,57 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .rbar .count,.rbar .right .sel{font-size:13px}.rbar .count b{font-size:17px}
   .rbar .right .sel{padding-inline:6px}
 }
+/* Fiches horizontales */
+#out{container-type:inline-size}
+.cards{grid-template-columns:minmax(0,1fr);gap:16px}
+.card,.card.sel{padding:20px;gap:12px;border-radius:17px;container-type:inline-size;contain-intrinsic-size:auto 330px}
+.card.is-new{box-shadow:var(--lift)}
+.card .head{gap:13px}
+.card .identity{min-width:0;flex:1}
+.card .head .pick{order:3;flex:none;margin-top:3px}
+.card .monogram{width:46px;height:46px;border-radius:13px;flex:none;display:grid;place-items:center;letter-spacing:-.04em;font-size:17px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+.card .mark-1{background:var(--good-soft);color:var(--good)}
+.card .mark-2{background:var(--warn-soft);color:var(--warn)}
+.card .mark-3{background:var(--bad-soft);color:var(--bad)}
+.card h3{font-size:clamp(18px,2.7cqi,22px);font-weight:700;letter-spacing:-.025em;line-height:1.24}
+.card h3 a{color:var(--ink);text-underline-offset:3px}
+.card h3 a:focus-visible{color:var(--accent);text-decoration:underline}
+.card .facts{gap:7px;padding:10px 12px}
+.card .facts dt{font-weight:500;letter-spacing:0;font-size:12px;text-transform:none}
+.card .desc{margin:0;line-height:1.48}
+.card .badges{gap:6px;align-items:center}
+.card .b-src{background:none;border:none;padding-left:0;order:-1}
+.card .b-new{background:var(--accent-soft);color:var(--accent)}
+.card .sline{padding-top:12px;gap:8px;align-items:center;justify-content:flex-start}
+.card .st,.card .menu>button{padding:7px 4px;border-radius:8px;font-size:12.5px;font-weight:600}
+.card .menu>button{background:var(--accent-soft);border-color:transparent;padding-inline:12px}
+.card .menu>button:hover,.card .menu>button[aria-expanded=true]{border-color:var(--accent)}
+.card .stmeta{order:-1;width:100%}
+@container (min-width:620px){
+  .card .identity{padding-right:170px}
+  .card .facts{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:baseline;background:none;padding:0}
+  .card .facts div:not(.pay){flex-direction:row;align-items:baseline;gap:5px}
+  .card .facts .pay{position:absolute;top:20px;right:56px;max-width:168px;flex-direction:column-reverse;align-items:flex-end;text-align:right}
+  .card .facts .pay .num{font-size:18px;letter-spacing:-.02em}
+  .card .status{width:auto;display:flex;flex-wrap:wrap;gap:5px}
+  .card .status .st{padding-inline:8px}
+  .card .menu{margin-left:auto}
+}
+@container (min-width:1250px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:960px),(pointer:coarse){
+  .card .head .pick{margin:-10px -10px -8px -6px}
+  .card .status{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+}
+@media(max-width:760px){
+  .card,.card.sel{padding:14px;gap:10px}
+  .card .monogram{width:35px;height:35px;font-size:14px;border-radius:10px}
+  .card .head{gap:9px}
+  .card h3{font-size:17px}
+  .card .who,.card .desc{font-size:13px}
+  .card .status{gap:5px}
+  .card .b{font-size:11px}
+}
+@media(max-width:365px){.card .status{grid-template-columns:1fr 1fr}.card .facts .pay .num{font-size:13px}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -921,11 +972,12 @@ function carte(o,x,dejaIci){
       ${menuActions(o)}${meta?`<span class="stmeta">${esc(meta)}</span>`:''}`;
   }
   return `<article class="card ${estNouveau(o)?'is-new':''} ${SEL.has(o.id)?'sel':''}" data-row="${o.id}">
-    <div class="head"><input type="checkbox" class="pick" data-pick="${o.id}" aria-label="Sélectionner cette offre" ${SEL.has(o.id)?'checked':''}><div><h3>${lien}</h3><div class="who">${esc(o.e||'Entreprise non précisée')} · ${esc(o.v||o.vg)}</div></div></div>
+    <div class="head"><input type="checkbox" class="pick" data-pick="${o.id}" aria-label="Sélectionner cette offre" ${SEL.has(o.id)?'checked':''}><span class="monogram mark-${(o.e||'').length%4}" aria-hidden="true">${esc((o.e||'—').trim().split(/\s+/).slice(0,2).map(m=>Array.from(m)[0]).join('').toLocaleUpperCase('fr'))}</span>
+    <div class="identity"><h3>${lien}</h3><div class="who">${esc(o.e||'Entreprise non précisée')} · ${esc(o.v||o.vg)}</div></div></div>
     <dl class="facts" style="margin:0">
       <div><dt>Contrat</dt><dd class="${o.c?'':'na'}">${esc(o.c||'non précisé')}</dd></div>
       <div><dt>Heures</dt>${heuresTxt(o)}</div>
-      <div><dt>€ brut / mois</dt>${salaireTxt(o)}</div>
+      <div class="pay"><dt>€ brut / mois</dt>${salaireTxt(o)}</div>
       <div><dt>Publiée</dt><dd>${datePub(o)}</dd></div>
     </dl>
     ${o.desc?`<p class="desc">${esc(o.desc)}</p>`:''}

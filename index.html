@@ -334,6 +334,16 @@ button,input,select{scroll-margin-block:50px}
   .tablebox td:nth-child(7){min-width:88px}
   .tablebox td select{max-width:114px}
 }
+.bulk,.toast{box-shadow:var(--shadow);border-radius:var(--radius)}
+.bulk{border-top:3px solid var(--accent)}
+.bulk #bulk-n{color:var(--accent);font-weight:700}
+.bulk .st{padding-inline:10px}
+.toast button{color:var(--on-accent);background:var(--accent);padding:9px 14px}
+.toast{width:max-content}
+body.has-bulk{padding-bottom:calc(var(--bulk-h,160px) + 60px + env(safe-area-inset-bottom,0px))}
+body.has-bulk .toast{bottom:calc(var(--bulk-h,160px) + 26px + env(safe-area-inset-bottom,0px))}
+body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160px) + 32px)}
+@media(min-width:761px){.bulk{max-height:42dvh;overflow:auto}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -829,7 +839,7 @@ function rendre(){
   }
 }
 function rendreSelection(){
-  const k=SEL.size;$('bulk').hidden=!k;document.body.classList.toggle('has-bulk',!!k);if(!k)return;
+  const k=SEL.size;$('bulk').hidden=!k;document.body.classList.toggle('has-bulk',!!k);if(!k){menuMobile='';return}
   $('bulk-n').textContent=k+' offre'+(k>1?'s':'')+' sélectionnée'+(k>1?'s':'');
   const plus=k<FILTRES.length?`<button type="button" class="linkbtn" data-bulk="all">Tout sélectionner (${FILTRES.length})</button>`:'';
   const autres=D.listes.filter(l=>l.id!==liste);
@@ -842,6 +852,8 @@ function rendreSelection(){
     <button type="button" class="st" data-bulk="notme">Pas pour moi</button>${copier}${plus}`}
 const petitEcran=()=>matchMedia('(max-width:760px)').matches;
 let menuMobile='';
+new ResizeObserver(()=>document.documentElement.style.setProperty('--bulk-h',$('bulk').offsetHeight+'px')).observe($('bulk'));
+matchMedia('(max-width:760px)').addEventListener('change',()=>{menuMobile='';if(D)rendre()});
 function rendreSelectionMobile(k,autres){
   const btn=(id,nom)=>`<button type="button" data-bulk="mmenu" data-m="${id}" aria-haspopup="true" aria-expanded="${menuMobile===id}">${nom} ▾</button>`;
   const item=(attrs,txt)=>`<button type="button" ${attrs}>${esc(txt)}</button>`;
@@ -888,7 +900,8 @@ const ajouter=(o,to)=>{ETAT.arr[to+'|'+o.id]=new Date().toISOString()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-bulk]');if(!b)return;const k=b.dataset.bulk;
   if(k!=='mmenu')menuMobile='';
-  if(k==='mmenu'){menuMobile=menuMobile===b.dataset.m?'':b.dataset.m;rendreSelection();return}
+  if(k==='mmenu'){menuMobile=menuMobile===b.dataset.m?'':b.dataset.m;rendreSelection();
+    document.querySelector(menuMobile?'#bulk .pop button':'#bulk [data-m="'+b.dataset.m+'"]')?.focus();return}
   if(k==='none'){SEL.clear();ancre=null;rendre();return}
   if(k==='msg'){rendreSelection();partagerLiens();return}
   if(k==='mtr'){const to=b.dataset.to;enMasse('Transférées à '+nomListe(to),o=>{setMem(o,[...listesDe(o).filter(l=>l!==liste),to]);ajouter(o,to)});return}
@@ -947,7 +960,7 @@ document.addEventListener('change',e=>{
   if(s.dataset.act==='assign-sel'){const to=s.value;action('Ajoutée à la liste '+nomListe(to),()=>{setMem(o,[to]);ETAT.arr[to+'|'+o.id]=new Date().toISOString()})}
 });
 document.addEventListener('click',e=>{if(menuMobile&&e.target.isConnected&&!e.target.closest('#bulk')){menuMobile='';rendreSelection()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fopen')){panneau(false);return}if(e.key==='Escape'&&menuMobile){menuMobile='';rendreSelection();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fopen')){panneau(false);return}if(e.key==='Escape'&&menuMobile){const ancien=menuMobile;menuMobile='';rendreSelection();document.querySelector('#bulk [data-m="'+ancien+'"]')?.focus();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
 $('toast-u').onclick=()=>{if(annul){annul();annul=null}$('toast').hidden=true};
 
 /* Filtres */

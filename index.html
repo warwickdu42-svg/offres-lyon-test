@@ -292,6 +292,33 @@ button,input,select{scroll-margin-block:50px}
 .ffoot button{color:var(--on-accent);font-weight:600}
 #actives-p .active::after{display:none}
 @media(max-width:960px){.filter-title{display:none}.filters{border-radius:18px 18px 0 0}.ffoot{z-index:3}}
+.cards{gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,345px),1fr))}
+.card,.card.sel{border-radius:var(--radius);padding:var(--gap);gap:12px;box-shadow:var(--lift)}
+.card.is-new{border-color:var(--line);box-shadow:inset 3px 0 var(--accent),var(--lift)}
+.card:focus-within,.card:hover{border-color:var(--accent)}
+.card.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card h3{font-size:17px;line-height:1.28;letter-spacing:-.015em;overflow-wrap:anywhere}
+.card h3 a,td.t a{color:var(--accent)}
+.card .who{margin-top:4px;font-size:14px}
+.facts{grid-template-columns:1fr 1fr;gap:8px 12px;padding:10px 12px;border-radius:var(--small);background:var(--bg)}
+.facts dt{font-size:11px;letter-spacing:.04em}
+.facts dd{font-size:14px;font-weight:600;line-height:1.35}
+.facts div:nth-child(3) dd.num{color:var(--good)}
+.facts dd.na{font-weight:400}
+.desc{font-size:14px;line-height:1.45}
+.b{border-radius:6px;padding:3px 7px;font-size:12px;white-space:normal;overflow-wrap:anywhere}
+.status{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.st,.menu>button{padding:6px 4px;min-height:34px;font-size:13px;font-weight:500;line-height:1.25}
+.status .st{overflow-wrap:anywhere}
+.st[aria-pressed=true]{border-color:currentColor;box-shadow:inset 0 0 0 1px currentColor}
+.st:not([aria-pressed=true]):hover,.menu>button:hover{background:var(--accent-soft);color:var(--accent);border-color:var(--accent)}
+.menu>button{padding-inline:10px;color:var(--accent);border-color:var(--accent)}
+.menu:has(#pop){width:100%}
+.menu #pop{position:static;width:100%;margin-top:6px;max-height: min(52dvh,410px);overflow:auto;box-shadow:none;background:var(--bg);scroll-margin-block:60px}
+.menu #pop button{min-height:36px}
+.menu #pop button:focus-visible{outline-offset:-3px}
+.sline{gap:9px}
+.stmeta{font-size:12px}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -715,9 +742,12 @@ function popMenu(btn,o){
     <hr><span class="lbl">Partager avec (garder aussi)</span>${autres.map(id=>`<button type="button" data-act="share" data-to="${id}">${esc(nomListe(id))}</button>`).join('')}
     <hr><button type="button" data-act="notme">Pas pour moi → À trier</button>`;
   p.dataset.id=o.id;btn.parentElement.appendChild(p);btn.setAttribute('aria-expanded','true');
-  const r=p.getBoundingClientRect();if(r.top<8){p.style.bottom='auto';p.style.top='calc(100% + 6px)'}
+  // Déplier dans la carte : le menu ne peut plus être coupé par le confinement CSS.
+  p.scrollIntoView({block:'nearest'});
   p.querySelector('button').focus()}
-function fermerPop(){const p=$('pop');if(p){p.previousElementSibling?.setAttribute('aria-expanded','false');p.remove()}}
+function fermerPop(){const p=$('pop');if(p){const bouton=p.previousElementSibling;
+  bouton?.setAttribute('aria-expanded','false');const retour=p.contains(document.activeElement);
+  p.remove();if(retour)bouton?.focus()}}
 
 function carte(o,x,dejaIci){
   const lien=o.u?`<a href="${esc(lienOffre(o.u))}" target="_blank" rel="noopener">${esc(o.t)}</a>`:esc(o.t);

@@ -1,5 +1,30 @@
 # Offres Lyon · Refonte de la copie de test
 
+## Deuxième version · navigation et cartes
+
+[Ouvrir la version de test](https://warwickdu42-svg.github.io/offres-lyon-test/#julien)
+
+Cette version remplace la première présentation. Elle conserve le mode test, les deux thèmes, les règles de classement et les actions métier.
+
+| Zone | Décision et règle de conception |
+| --- | --- |
+| Navigation | À partir de 1 150 px, les listes et leurs compteurs sont fixes à gauche. Les filtres passent à droite et les offres au centre. L’objectif est de retrouver les commandes sans remonter la page. Les onglets restent horizontaux en dessous de ce seuil. |
+| Identité | La silhouette de Lyon est un dessin SVG original créé pour cette interface. Il donne un repère local sans téléchargement supplémentaire. Les monogrammes sont issus des noms et ne représentent pas des logos officiels. |
+| Suivi | Les cinq indicateurs partagent un bandeau. Les relances sont distinguées par un libellé, une horloge et une couleur. Les commandes défilent horizontalement sur écran étroit. |
+| Cartes | Les fiches larges rapprochent le titre et le salaire mensuel, avec les données de contrat sur une ligne et les six statuts sous la description. Les fiches étroites conservent une grille de caractéristiques. La sélection est à droite. |
+| Tableau | La dernière colonne reste accessible pendant le défilement dans les zones étroites. Les en-têtes restent lisibles. |
+| Libellés | Ajout de « Mes listes », « Offres de … » et « Offres à trier ». Les intitulés de statut et les actions sont conservés. |
+
+Les seuils, le bleu nuit et le choix de l’illustration sont des décisions propres au projet. La disposition plus large montre moins de cartes côte à côte sur ordinateur. À 1 280 px, la première carte mesure 275 px de haut sur les données d’essai, contre 475 px pour la première refonte. À 375 px, elle passe de 520 à 484 px.
+
+### Vérifications de la deuxième version
+
+- 34 nouvelles captures locales dans `captures/v2/` sur les mêmes données fictives, à 375, 768, 1 280 et 1 920 px, en clair et sombre. Le tableau demande 72 px de défilement horizontal à 768 px et aucun à 1 280 et 1 920 px dans cet essai. Les textes réels peuvent modifier ces mesures.
+- Tests locaux des filtres, tris, listes, statuts, sélection, transfert, annulation, relance, attribution, thèmes et clavier. Aucun POST tenté et aucune erreur console observée sur les parcours clavier. Contrôles supplémentaires à 320, 390, 961, 1 150 et 1 440 px avec simulation de panne et de partage.
+- Pour revenir à la première refonte sur le dépôt de test, restaurer uniquement `index.html` depuis `13608cb`. Pour retrouver la copie isolée sans refonte, suivre la procédure en fin de rapport. Le report en production reste à décider.
+
+## Première version · historique
+
 21 décembre 2026 · [Ouvrir la copie](https://warwickdu42-svg.github.io/offres-lyon-test/#julien)
 
 La version visuelle publiée correspond au commit `87f9bb5` du dépôt de test. Le site d’origine et la feuille partagée n’ont reçu aucune modification. La copie lit les offres réelles. Elle ne sert pas à conserver des candidatures.

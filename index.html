@@ -272,6 +272,14 @@ button,input,select{scroll-margin-block:50px}
 .tabs .n{padding:2px 7px;background:var(--surface);border-radius:6px;line-height:1.4;font-variant-numeric:tabular-nums}
 .tabs a[aria-current] .n{background:var(--accent);color:var(--on-accent)}
 .tabs a:focus-visible,.seg button:focus-visible,.tile:focus-visible{outline-offset:-3px}
+.tile{position:relative;box-shadow:var(--lift);border-radius:var(--radius)}
+.tile .ic{position:absolute;right:14px;top:15px;color:var(--accent);width:21px;height:21px}
+.tile b{font-variant-numeric:tabular-nums}
+.tile span{font-size:13px;font-weight:500}
+.tile.hot .ic{color:var(--warn)}
+.tile:hover,.tile[aria-pressed=true]{border-color:var(--accent)}
+.tile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
+@media(max-width:760px){.tile .ic{display:none}.tile{min-height:var(--tap);align-items:center}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -625,7 +633,7 @@ function rendreTuiles(base){
   const rel=avec.filter(([,x])=>arelancer(x)).length;
   const ent=avec.filter(([,x])=>x.s==='entretien').length;
   if(liste==='atrier'){$('tiles').innerHTML=`<div class="tile" style="grid-column:1/-1"><b class="num">${base.length}</b><span>offres qu'aucune règle n'a pu attribuer. Choisis pour qui elles sont : elles partent dans la bonne liste.</span></div>`;return}
-  const T=(id,n,long,court,cls='')=>`<button type="button" class="tile ${cls}" data-t="${id}" aria-pressed="${tuile===id}"><b class="num">${n}</b><span class="lg">${long}</span><span class="ct">${court}</span></button>`;
+  const T=(id,n,long,court,cls='')=>`<button type="button" class="tile ${cls}" data-t="${id}" aria-pressed="${tuile===id}"><svg class="ic" aria-hidden="true"><use href="#i-${({nouv:'inbox',atraiter:'list-checks',semaine:'send',rel:'clock-3',ent:'calendar-days'})[id]}"/></svg><b class="num">${n}</b><span class="lg">${long}</span><span class="ct">${court}</span></button>`;
   $('tiles').innerHTML=T('nouv',nouv,'nouvelles depuis ta dernière visite','nouvelles')+T('atraiter',atraiter,'à traiter','à traiter')
     +T('rel',rel,'à relancer','à relancer',rel?'hot':'')+T('ent',ent,'entretien'+(ent>1?'s':'')+' en cours','entretien'+(ent>1?'s':''))
     +T('semaine',semaine,'candidatures ces 7 derniers jours','candidatures (7 j)');

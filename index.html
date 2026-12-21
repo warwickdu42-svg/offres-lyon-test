@@ -344,6 +344,44 @@ body.has-bulk{padding-bottom:calc(var(--bulk-h,160px) + 60px + env(safe-area-ins
 body.has-bulk .toast{bottom:calc(var(--bulk-h,160px) + 26px + env(safe-area-inset-bottom,0px))}
 body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160px) + 32px)}
 @media(min-width:761px){.bulk{max-height:42dvh;overflow:auto}}
+@media(max-width:960px),(pointer:coarse){
+  button,.chip,.menu>button,.st,.menu #pop button,.field,.check,.range input,.sel:not(.card):not(tr),.seg button,summary,.theme button,.mb-sub .linkbtn,td select,.mb .pop button{min-height:var(--tap)}
+  .theme button,.fhead button{min-width:var(--tap)}
+  .check{gap:10px}
+  .check input{width:20px;height:20px;flex-shrink:0}
+  .card .pick{appearance:none;display:grid;place-items:center;width:44px;height:44px;margin:-10px -8px -10px -12px;border:0;background:transparent;cursor:pointer}
+  .card .pick:before{content:"";width:18px;height:18px;border:1.5px solid var(--control);border-radius:5px;background:var(--surface)}
+  .card .pick:checked:before{content:"✓";background:var(--accent);color:var(--on-accent);border-color:var(--accent);text-align:center;line-height:18px;font-weight:bold}
+  .filters{max-height:min(88dvh,calc(100dvh - 48px - env(safe-area-inset-top,0px)));scroll-padding:76px 0 94px}
+  .filters .field{font-size:16px}
+  .mb .pop{max-height:calc(100dvh - var(--bulk-h,145px) - 74px - env(safe-area-inset-bottom,0px))}
+  .mb-sub{white-space:normal;flex-wrap:wrap;gap:3px 8px;justify-content:space-between}
+  .mb-sub .linkbtn{padding:0 2px}
+  .mb-sub .linkbtn:last-child{margin-left:0}
+  .mb-sub b{white-space:nowrap}
+  body:has(.toast:not([hidden])) .ftoggle{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+}
+@media(max-width:760px){
+  :root{--gap:12px}
+  .top{display:grid;grid-template-columns:1fr auto;gap:6px}
+  .top>div:first-child{display:contents}
+  .top h1{font-size:21px;gap:7px}
+  .top h1 .ic{width:30px;height:30px;padding:5px}
+  #maj,.demo{grid-column:1/-1;grid-row:2;font-size:12px}
+  .demo{grid-row:3}
+  .theme{grid-column:2;grid-row:1;padding:1px}
+  .theme button{width:44px}
+  .wrap{padding-top:10px}
+  .tabs a{padding:8px 10px}
+  .cards{grid-template-columns:minmax(0,1fr)}
+  .rbar .right{gap:5px}
+  .st{font-size:13px}
+  .status{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .menu>button{padding-inline:13px}
+  .toast{font-size:13px;gap:8px}
+}
+@media(max-width:420px){.status{grid-template-columns:1fr 1fr}.facts{padding:9px 7px;column-gap:5px}.facts dd{font-size:13px}}
+@media(max-width:360px){.top h1 .ic{display:none}.top h1{font-size:19px}.top{grid-template-columns:1fr auto}.rbar .right label{font-size:12px}.theme button{padding:2px}.rbar .right select{max-width:132px}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles

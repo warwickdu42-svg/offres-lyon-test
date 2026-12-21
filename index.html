@@ -422,6 +422,49 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .filters{grid-column:2;grid-row:1}
 }
 @media(max-width:1149px){.rail{min-width:0}.tabs{gap:4px}.tabs a[aria-current=page]{background:var(--accent-soft);border-radius:9px 9px 0 0}}
+/* Suivi */
+.tiles{gap:0;box-shadow:var(--lift);border-radius:16px;background:var(--surface);border:1px solid var(--line);padding:6px}
+.tiles .tile{box-shadow:none;padding:10px 14px;gap:6px;background:transparent;border:1px solid transparent;border-radius:11px}
+.tiles button.tile{display:grid;grid-template-columns:34px 1fr;align-items:center;text-align:left;column-gap:10px}
+.tiles button.tile .ic{position:static;display:block;width:34px;height:34px;padding:7px;border-radius:10px;color:var(--accent);background:var(--accent-soft)}
+.tiles .tile b{font-size:26px;letter-spacing:-.03em}
+.tiles .tile span{grid-column:1/-1;font-weight:600;line-height:1.28}
+.tiles .tile[data-t=ent] .ic{color:var(--good);background:var(--good-soft)}
+.tiles .tile.hot{background:var(--warn-soft)}
+.tiles .tile.hot .ic{background:var(--warn);color:var(--surface)}
+.tiles button.tile:hover,.tiles button.tile[aria-pressed=true]{background:var(--accent-soft)}
+.tiles .tile.hot:hover,.tiles .tile.hot[aria-pressed=true]{background:var(--warn-soft)}
+.tiles .tile:focus-visible{outline:3px solid var(--accent)}
+@media(min-width:761px){.tiles button.tile{align-content:start}.tiles .tile .lg{max-width:22ch}}
+@media(max-width:960px){.tiles{display:flex;overflow:auto;gap:5px;margin:0;padding:4px;scrollbar-width:thin}
+  .tiles button.tile{display:flex;align-items:center;padding:6px 10px;gap:6px;min-height:44px;flex-shrink:0}
+  .tiles .tile .lg{display:none}.tiles .tile .ct{display:inline}
+  .tiles .tile b{font-size:18px}.tiles button.tile .ic{width:24px;height:24px;padding:4px;border-radius:6px}}
+.filters .lbl{color:var(--ink);font-size:13px;font-weight:650;letter-spacing:0;text-transform:none}
+.filter-title{font-size:19px;letter-spacing:-.02em}
+.filters .field{background:var(--surface);border-radius:10px}
+.filters .chip{border-radius:7px;gap:6px;line-height:1.25}
+.filters .chip[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
+.filters .chip[aria-pressed=true] .k{color:inherit}
+.filters .check{line-height:1.35}
+.filters .chips{gap:6px}
+.rbar .count{font-size:15px;font-weight:500;color:var(--muted)}
+.rbar .count b{font-size:21px;color:var(--ink);font-weight:700}
+.rbar .seg,.theme{border-radius:11px}
+.hint{line-height:1.4}
+@media(min-width:961px){.filters{padding:18px;scrollbar-width:thin;gap:15px}.filters>.fgroup+.fgroup{padding-top:14px}.filters .chip{padding-inline:8px}}
+@media(max-width:760px){
+  .top{background:var(--rail);color:white;margin:-10px -16px 0;padding:13px 16px 15px}
+  .top #maj{color:var(--rail-text)}
+  .top .theme{background:#20395e;border-color:#536989}
+  .top .theme button{color:white}
+  .top .theme button[aria-pressed=true],.top .mobile-brand .ic{background:#b4dbff;color:#112341}
+  .tabs{border:none}.tabs a,.tabs a[aria-current=page]{border:0;border-radius:10px}
+  .tabs a[aria-current=page]{background:var(--accent);color:var(--on-accent)}
+  .tabs a[aria-current] .n{background:var(--surface);color:var(--accent)}
+  .rbar .count,.rbar .right .sel{font-size:13px}.rbar .count b{font-size:17px}
+  .rbar .right .sel{padding-inline:6px}
+}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles

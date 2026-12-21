@@ -280,6 +280,18 @@ button,input,select{scroll-margin-block:50px}
 .tile:hover,.tile[aria-pressed=true]{border-color:var(--accent)}
 .tile[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:-2px}
 @media(max-width:760px){.tile .ic{display:none}.tile{min-height:var(--tap);align-items:center}}
+.filter-title{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:700}
+.filter-title .ic{color:var(--accent)}
+.filters{box-shadow:var(--lift);border-radius:var(--radius)}
+.filters>.fgroup+.fgroup,details.more{border-top:1px solid var(--line);padding-top:13px}
+.chip{border-radius:var(--small);min-height:32px;align-items:center;font-size:13px}
+.chip .k{font-size:12px;font-variant-numeric:tabular-nums}
+.chip[aria-pressed=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--accent);font-weight:600}
+.chip[aria-pressed=true] .k{color:inherit;opacity:1}
+.ftoggle{align-items:center;gap:7px;color:var(--on-accent)!important}
+.ffoot button{color:var(--on-accent);font-weight:600}
+#actives-p .active::after{display:none}
+@media(max-width:960px){.filter-title{display:none}.filters{border-radius:18px 18px 0 0}.ffoot{z-index:3}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -417,6 +429,7 @@ SOFTWARE.
   <div class="main">
     <div class="fond" id="fond" hidden></div>
 <aside class="filters" id="filters" data-open="false" aria-label="Filtres">
+<div class="filter-title"><svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg> Filtres</div>
 <div class="fhead"><b>Filtres</b><button type="button" id="fclose" aria-label="Fermer">×</button></div>
 <div class="actp" id="actives-p" hidden></div>
       <div class="fgroup">
@@ -451,7 +464,7 @@ SOFTWARE.
       <div class="rbar">
         <div class="left">
           <button type="button" class="btn ftoggle" id="ftoggle" aria-controls="filters" aria-expanded="false">Filtres</button>
-          <span class="count" id="count"></span>
+          <span class="count" id="count" tabindex="-1"></span>
           <span id="actives" style="display:contents"></span>
         </div>
         <div class="right">
@@ -675,7 +688,7 @@ function etiquettesActives(){
   $('actives-p').innerHTML='<span class="lbl">Filtres en cours</span><div class="chips">'+pan.map(([k,l])=>`<button type="button" class="active" data-k="${esc(k)}">${esc(l)} ✕</button>`).join('')+'</div>';
   $('actives-p').hidden=!pan.length;
   $('actives').innerHTML=t.map(([k,l])=>`<button type="button" class="active" data-k="${esc(k)}" title="Retirer ce filtre">${esc(l)}</button>`).join('')+(t.length?'<button type="button" class="linkbtn" id="reset2">Tout réinitialiser</button>':'');
-  const n=t.length;$('ftoggle').textContent='Filtres'+(n?' ('+n+')':'');}
+  const n=t.length;$('ftoggle').innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-sliders-horizontal"/></svg> Filtres'+(n?' ('+n+')':'');}
 
 function salaireTxt(o){if(o.smin==null)return '<dd class="na">non précisé</dd>';
   const v=o.smin===o.smax?euro(o.smin):euro(o.smin)+' – '+euro(o.smax).replace(' €','')+' €';
@@ -740,6 +753,11 @@ function ligne(o,x,dejaIci){
     <td class="nw">${datePub(o)}</td><td class="src muted">${esc(o.src.join(' + '))}</td><td class="nw">${statut}</td></tr>`}
 
 function rendre(){
+  // Le rendu remplace les contrôles. Retrouver la commande au clavier par ses attributs.
+  const avant=document.activeElement;
+  const cle=avant.closest('#tabs a')?'#tabs a[aria-current]':
+    ['t','g','v','k','pick','act','id','s','view','bulk','m','to'].filter(k=>avant.dataset[k]!=null)
+      .map(k=>'[data-'+k+'="'+CSS.escape(avant.dataset[k])+'"]').join('');
   rendreOnglets();
   const base=offresListe(liste);
   rendreTuiles(base);rendreFiltres(base);etiquettesActives();
@@ -760,6 +778,10 @@ function rendre(){
   $('more').hidden=n<=limite;
   document.querySelectorAll('.seg.view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===vue));
   rendreSelection();
+  if(!avant.isConnected && cle){
+    const cible=[...document.querySelectorAll(cle)].find(b=>b.getClientRects().length);
+    (cible||($('filters').dataset.open==='true'?$('fclose'):$('count'))).focus({preventScroll:true})
+  }
 }
 function rendreSelection(){
   const k=SEL.size;$('bulk').hidden=!k;document.body.classList.toggle('has-bulk',!!k);if(!k)return;
@@ -880,7 +902,7 @@ document.addEventListener('change',e=>{
   if(s.dataset.act==='assign-sel'){const to=s.value;action('Ajoutée à la liste '+nomListe(to),()=>{setMem(o,[to]);ETAT.arr[to+'|'+o.id]=new Date().toISOString()})}
 });
 document.addEventListener('click',e=>{if(menuMobile&&e.target.isConnected&&!e.target.closest('#bulk')){menuMobile='';rendreSelection()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menuMobile){menuMobile='';rendreSelection();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fopen')){panneau(false);return}if(e.key==='Escape'&&menuMobile){menuMobile='';rendreSelection();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
 $('toast-u').onclick=()=>{if(annul){annul();annul=null}$('toast').hidden=true};
 
 /* Filtres */
@@ -907,7 +929,11 @@ const retirer=e=>{
 $('actives').addEventListener('click',retirer);$('actives-p').addEventListener('click',retirer);
 const mobile=()=>matchMedia('(max-width:960px)').matches;
 function panneau(o){$('filters').dataset.open=o;$('ftoggle').setAttribute('aria-expanded',o);$('fond').hidden=!(o&&mobile());
-  document.body.classList.toggle('fopen',o&&mobile());if(!o&&mobile())$('count').scrollIntoView({block:'start'})}
+  document.body.classList.toggle('fopen',o&&mobile());
+  document.querySelectorAll('.top,.tabs,.tiles,.results,footer,#toast,#bulk').forEach(el=>el.inert=o&&mobile());
+  if(o&&mobile())$('fclose').focus();else if(mobile())$('ftoggle').focus({preventScroll:true});
+  if(!o&&mobile())$('count').scrollIntoView({block:'start'})}
+matchMedia('(max-width:960px)').addEventListener('change',()=>panneau(false));
 $('ftoggle').onclick=()=>panneau($('filters').dataset.open!=='true');
 $('fclose').onclick=$('fvoir').onclick=$('fond').onclick=()=>panneau(false);
 document.querySelectorAll('.seg.view button').forEach(b=>b.onclick=()=>{vue=b.dataset.view;PREF.vue=vue;ecrire(CLE_PREF,PREF);rendre()});

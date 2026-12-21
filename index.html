@@ -516,6 +516,30 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .card .b{font-size:11px}
 }
 @media(max-width:365px){.card .status{grid-template-columns:1fr 1fr}.card .facts .pay .num{font-size:13px}}
+@container(max-width:1010px){
+  .tablebox th,.tablebox td{padding:9px 5px;white-space:normal;overflow-wrap:normal}
+  .tablebox td.t{min-width:145px}.tablebox td.e{min-width:85px}
+  .tablebox td.v,.tablebox td.src{min-width:65px}
+  .tablebox td:nth-child(8){min-width:78px}
+  .tablebox td:nth-child(7){min-width:78px}
+  .tablebox td select{max-width:108px}
+  .tablebox th:last-child,.tablebox td:last-child{position:sticky;right:0;box-shadow:-1px 0 var(--line)}
+  .tablebox td:last-child{background:var(--surface)}
+  .tablebox tr.sel td:last-child{background:var(--accent-soft)}
+  .tablebox th:last-child{z-index:2}
+  .tablebox td .b{display:inline-block}
+  .tablebox{scroll-padding-right:120px}
+}
+@media(min-width:1150px) and (max-width:1440px){
+  .wrap:has(.tablebox) .main{grid-template-columns:minmax(0,1fr) 220px}
+}
+@media(max-width:760px){
+  .card .head .pick{margin-right:-8px;margin-left:0}
+  .card .st{font-size:13px}
+  .card .status .st{padding-inline:3px}
+  .ftoggle{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+}
+@media(min-width:1150px){body.has-bulk .bulk{left:calc(50% + var(--rail-width)/2);width:min(1120px,calc(100vw - var(--rail-width) - 48px))}}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles

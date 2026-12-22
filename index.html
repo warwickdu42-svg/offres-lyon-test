@@ -581,7 +581,75 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   #reason-dialog{padding:16px}
 }
 </style>
-</head><body>
+<style>
+/* Offres Lyon • Quai de Saône */
+:root{--accent:#007868;--accent-soft:#daf5ee;--bg:#f4f7fb;--rail:#0b1229;--rail-active:#143e48;--rail-text:#d4deef;--gutter:clamp(14px,1.4vw,25px)}
+:root[data-theme=dark]{--bg:#090f21;--surface:#121c34;--ink:#f3f6ff;--muted:#acbad6;--line:#283752;--control:#6c819f;--accent:#52efd0;--accent-soft:#123c43;--on-accent:#071c21;--good:#60eccb;--warn:#ffaf86}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#090f21;--surface:#121c34;--ink:#f3f6ff;--muted:#acbad6;--line:#283752;--control:#6c819f;--accent:#52efd0;--accent-soft:#123c43;--on-accent:#071c21;--good:#60eccb;--warn:#ffaf86}}
+body{font-family:"Segoe UI",system-ui,sans-serif}
+#mode-test{background:#ffad90;color:#3b1620;font-size:12px;letter-spacing:.025em}
+.brand .ic,.top .theme button[aria-pressed=true],.top .mobile-brand .ic{background:#52efd0;color:#09162a}
+.rail{border-right:1px solid var(--line)}
+#out{scroll-margin-top:44px}
+.hint{display:none}
+.explorer{display:grid;grid-template-columns:minmax(232px, .87fr) minmax(0,1.28fr);gap:14px;align-items:start}
+.file-offres{position:relative;max-height:clamp(410px,calc(100dvh - 295px),840px);overflow:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;display:grid;gap:7px;min-width:0;padding-right:3px}
+.mini-offre{display:flex;align-items:flex-start;gap:10px;border:1px solid var(--line);border-radius:13px;background:var(--surface);padding:0 12px}
+.mini-offre .pick{flex:none;margin:16px 0 0;width:16px;height:16px;accent-color:var(--accent)}
+.mini-offre button{background:none;border:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;min-width:0;padding:13px 0;flex:1;display:grid;gap:5px;overflow-wrap:anywhere}
+.mini-offre strong,.mini-offre span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mini-offre strong{font-size:15px;line-height:1.32;letter-spacing:-.02em}
+.mini-offre span,.mini-offre small{color:var(--muted);font-size:13px;line-height:1.35}
+.mini-offre small,.mini-offre b{font-size:12px}
+.mini-offre b,.mini-offre button[aria-pressed=true] strong{color:var(--accent)}
+.mini-offre:has([aria-pressed=true]){border-color:var(--accent);background:var(--accent-soft)}
+.mini-offre:hover{border-color:var(--accent)}
+#fiche{min-width:0;container-type:inline-size}
+.panorama{display:block;width:100%;height:auto}
+#fiche .card{padding:18px;gap:13px;content-visibility:visible}
+#fiche .panorama{width:calc(100% + 36px);margin:-18px -18px 0;border-radius:16px 16px 0 0}
+#fiche .head{flex-direction:column;gap:9px}
+#fiche .monogram{margin-top:-38px;box-shadow:0 0 0 3px var(--surface);background:#342963;color:white}
+#fiche h3{font-size:clamp(20px,5.8cqi,29px);line-height:1.13}
+#fiche .identity{padding:0}
+#fiche .facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--bg);padding:12px}
+#fiche .facts>div{flex-direction:column;align-items:start}
+#fiche .facts .pay{position:static;text-align:left;max-width:none}
+#fiche .facts .pay .num,.card .facts .pay .num{color:var(--accent);font-weight:700;font-size:16px}
+#fiche .desc{display:block;max-height:9em;overflow:auto}
+.consulter{display:block;padding:12px;background:var(--accent);color:var(--on-accent);border-radius:10px;font-weight:700;font-size:15px;text-align:center;text-decoration:none}
+.consulter:hover{filter:brightness(.92)}
+#fiche .status{width:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,108px),1fr));gap:5px}
+#fiche .menu{margin:0}
+#fiche .st{min-height:36px}
+@media(min-width:1150px){
+  .tabs a[aria-current=page]{color:#70f9de;box-shadow:inset 3px 0 #52efd0}
+  .wrap{gap:15px;padding-top:17px}
+  .top h1{letter-spacing:-.04em}
+  .rail .lyon{opacity:.6}.wrap:has(.explorer) .lyon{display:none}
+}
+@media(max-width:1149px){.rail{border:0}}
+@media(max-width:760px){
+  .top{position:relative;isolation:isolate;overflow:hidden;padding-bottom:80px}
+  .top .panorama{position:absolute;bottom:0;left:0;z-index:-1;height:82px;mask-image:linear-gradient(transparent,#000 45%)}
+  .top #maj{position:relative;color:#e3e8fa}
+  .wrap{gap:12px}
+  .card .sline .menu>button{background:var(--accent);color:var(--on-accent);font-weight:700;border-radius:11px}
+  .card .sline .menu:not(.phone-name)>button{background:transparent;color:var(--accent)}
+  .card h3{font-size:18px}
+  .card .facts{border-radius:11px}
+}
+@media(min-width:761px){.top .panorama{display:none}}
+@media(prefers-reduced-motion:no-preference){.mini-offre,.consulter{transition:background .16s,border-color .16s}#fiche .identity{animation:apparition .18s ease-out}@keyframes apparition{from{opacity:.5;transform:translateY(4px)}}}
+
+.mini-offre small span{display:inline}
+.mini-offre small em{font-style:normal;color:var(--accent);font-weight:650}
+.mini-offre:has(.pick:checked){box-shadow:inset 4px 0 var(--accent)}
+#fiche .facts .pay .num{font-size:clamp(16px,4.6cqi,22px)}
+@media(max-width:760px){.top .panorama{height:auto;max-height:92px}.top{padding-bottom:min(29vw,98px)}}
+@media(min-width:761px) and (max-height:840px){#fiche .panorama{height:104px}.file-offres{max-height:490px}}
+
+</style></head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
 ISC License
 
@@ -778,6 +846,7 @@ SOFTWARE.
             <option value="ville">Ville (A → Z)</option>
           </select>
           <div class="seg view" role="group" aria-label="Affichage">
+            <button type="button" data-view="split" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-list-checks"/></svg> Aperçu</button>
             <button type="button" data-view="cards" aria-pressed="true"><svg class="ic" aria-hidden="true"><use href="#i-layout-grid"/></svg> Cartes</button>
             <button type="button" data-view="table" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-table-2"/></svg> Tableau</button>
           </div>
@@ -817,6 +886,25 @@ SOFTWARE.
 </dialog>
 <div id="toast" class="toast" hidden role="status"><span id="toast-t"></span><button type="button" id="toast-u">Annuler</button></div>
 
+<template id="panorama"><svg class="panorama" aria-hidden="true" viewBox="0 0 640 190" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="ciel" x2="0" y2="1"><stop stop-color="#343578"/><stop offset=".45" stop-color="#bc5b97"/><stop offset=".78" stop-color="#ff996e"/></linearGradient>
+<linearGradient id="saone" x2="0" y2="1"><stop stop-color="#4f739c"/><stop offset="1" stop-color="#122b53"/></linearGradient>
+<pattern id="quais" width="85" height="43" patternUnits="userSpaceOnUse"><path fill="#493966" d="M0 43V7L13 1L25 7V14L41 6L53 14V8L70 2L85 8V43Z"/><path fill="#ba6579" d="M0 7H25V43H0ZM53 8H83V43H53Z"/><path fill="#ee9176" d="M25 14H52V43H25Z"/><path stroke="#522f56" stroke-width="4" stroke-dasharray="3 4" d="M3 13H23M3 21H22M3 29H22M27 20H51M27 28H50M55 14H83M55 22H83M55 30H83"/><path stroke="#ffdc8a" stroke-width="4" stroke-dasharray="3 11 3 4" d="M3 21H22M27 28H50M55 14H83M55 30H83"/></pattern>
+</defs>
+<path fill="url(#ciel)" d="M0 0H640V190H0Z"/><circle cx="488" cy="76" r="36" fill="#ffb479"/>
+<path fill="#ff9690" opacity=".7" d="M303 65l164-35-53 16 32-4zM510 53l130-42v9zM0 56l122-27L0 62zM219 39l99-21-46 14z"/>
+<path fill="#6a4e86" d="M0 87L130 63L229 88L333 74L430 96L514 77L573 85L640 64V152H0Z"/>
+<path fill="#353469" d="M0 92L80 74L190 59L313 99L390 94L460 102L640 82V147H0Z"/>
+<g fill="#ffd491" stroke="#63395c" stroke-width="1.3"><path d="M118 74V46L145 36L187 47V74Z"/><path fill="#ee8a69" d="M145 36L187 47V74H145Z"/>
+<g transform="translate(116 0)"><path d="M0 72V39H10V72M-1 39L5 24L11 39Z"/><path stroke="#8b425e" stroke-width="2" d="M3 43v8m4-8v8M3 57v9m4-9v9"/></g><g transform="translate(139 -6)"><path d="M0 72V39H10V72M-1 39L5 24L11 39Z"/><path stroke="#8b425e" stroke-width="2" d="M3 43v8m4-8v8M3 57v9m4-9v9"/></g><g transform="translate(157 0)"><path d="M0 72V39H10V72M-1 39L5 24L11 39Z"/><path stroke="#8b425e" stroke-width="2" d="M3 43v8m4-8v8M3 57v9m4-9v9"/></g><g transform="translate(181 0)"><path d="M0 72V39H10V72M-1 39L5 24L11 39Z"/><path stroke="#8b425e" stroke-width="2" d="M3 43v8m4-8v8M3 57v9m4-9v9"/></g></g>
+<path fill="#151d44" d="M0 83L40 72L55 76L109 64L136 68L151 65L165 70L193 62L236 82L342 109L502 102L640 87V146H0Z"/>
+<path fill="url(#quais)" d="M0 86H99V102H191V111H226V119H479V109H551V91H640V151H0Z"/>
+<path fill="url(#saone)" d="M0 143H640V190H0Z"/>
+<path stroke="#ffb274" opacity=".68" stroke-width="1" d="M0 146h6"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M137 163h7"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M274 180h8"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M411 154h9"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M548 171h10"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M45 188h11"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M182 162h12"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M319 179h13"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M456 153h14"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M593 170h15"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M90 187h16"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M227 161h17"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M364 178h18"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M501 152h19"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M638 169h20"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M135 186h21"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M272 160h22"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M409 177h23"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M546 151h24"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M43 168h25"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M180 185h26"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M317 159h27"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M454 176h28"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M591 150h29"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M88 167h30"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M225 184h31"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M362 158h32"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M499 175h33"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M636 149h34"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M133 166h35"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M270 183h36"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M407 157h37"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M544 174h6"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M41 148h7"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M178 165h8"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M315 182h9"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M452 156h10"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M589 173h11"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M86 147h12"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M223 164h13"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M360 181h14"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M497 155h15"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M634 172h16"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M131 146h17"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M268 163h18"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M405 180h19"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M542 154h20"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M39 171h21"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M176 188h22"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M313 162h23"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M450 179h24"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M587 153h25"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M84 170h26"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M221 187h27"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M358 161h28"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M495 178h29"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M632 152h30"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M129 169h31"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M266 186h32"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M403 160h33"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M540 177h34"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M37 151h35"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M174 168h36"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M311 185h37"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M448 159h6"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M585 176h7"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M82 150h8"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M219 167h9"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M356 184h10"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M493 158h11"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M630 175h12"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M127 149h13"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M264 166h14"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M401 183h15"/><path stroke="#eb7783" opacity=".68" stroke-width="1" d="M538 157h16"/><path stroke="#53ccd4" opacity=".68" stroke-width="2" d="M35 174h17"/><path stroke="#ffb274" opacity=".68" stroke-width="1" d="M172 148h18"/><path stroke="#7992cb" opacity=".68" stroke-width="2" d="M309 165h19"/>
+<path fill="#111833" d="M0 131H640V156H582Q532 117 482 156H470Q413 117 356 156H344Q285 117 226 156H214Q156 117 98 156H0Z"/><path stroke="#ffb88c" stroke-width="2" d="M0 131H640"/>
+<path fill="#101934" d="M0 149l177 41H0ZM640 146l-132 44h132Z"/>
+</svg></template>
 <script>
 const MODE_TEST = true;
 document.getElementById('mode-test').hidden=!MODE_TEST;
@@ -859,10 +947,11 @@ const AGES=[['1','24 h',1],['7','7 jours',7],['30','30 jours',30]];
 const JOUR=864e5;
 const PAGE=matchMedia('(max-width:760px)').matches?30:60;
 let D=null, ETAT=null, liste='julien', limite=PAGE, vue='cards', tuile='', depuis={}, annul=null;
-const PREF=lire(CLE_PREF,{filtres:{},vus:{},vue:'cards'});
+const PREF=lire(CLE_PREF,{filtres:{},vus:{},vue:'split'});
 
+if(!PREF.apercuV1){PREF.vue='split';PREF.apercuV1=true}
 function afficherTheme(){
-  const mode=PREF.theme||'auto';
+  const mode=PREF.theme||'dark';
   document.documentElement.dataset.theme=mode;
   document.querySelectorAll('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===mode));
   document.querySelector('meta[name="theme-color"]').content=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()
@@ -1121,12 +1210,60 @@ function ligne(o,x,dejaIci){
     <td class="nw">${esc(o.c||'—')}</td><td class="nw num">${o.h?o.h+' h':esc(o.tp?o.tp.replace('Temps ',''):'—')}</td><td class="nw">${sal}</td>
     <td class="nw">${datePub(o)}</td><td class="src muted">${esc(o.src.join(' + '))}</td><td class="nw">${statut}</td></tr>`}
 
+// Vue en deux volets. La consultation ne modifie ni les statuts ni la sélection multiple.
+let apercuId='', profilApercu='';
+function afficherApercu(vis,deja){
+  const cadre=$('out'), precedent=cadre.querySelector('.file-offres');
+  const garder=profilApercu===liste && vis.some(([o])=>o.id===apercuId);
+  const position=garder&&precedent?precedent.scrollTop:0;
+  if(!garder)apercuId=vis[0][0].id;
+  profilApercu=liste;
+  cadre.innerHTML=`<div class="explorer">
+    <section class="file-offres" aria-label="Parcourir les offres">${vis.map(([o,x])=>`
+      <div data-row="${esc(o.id)}" class="mini-offre">
+        <input type="checkbox" class="pick" data-pick="${esc(o.id)}" aria-label="Sélectionner ${esc(o.t)}" ${SEL.has(o.id)?'checked':''}>
+        <button type="button" data-apercu="${esc(o.id)}" aria-controls="fiche">
+          <strong>${esc(o.t)}</strong>
+          <span>${esc([o.e,o.v||o.vg].filter(Boolean).join(' · '))}</span>
+          <small>${esc(o.c||'Contrat non précisé')} · ${datePub(o)}${o.smin!=null?' · <em>'+esc(euro(o.smin))+(o.smax>o.smin?'–'+esc(euro(o.smax)):'')+'</em>':''}</small>
+          ${x.s!=='nouveau'?'<b>'+esc(STATUTS.find(t=>t.id===x.s)?.nom||x.s)+'</b>':''}
+        </button>
+      </div>`).join('')}</section>
+    <section id="fiche" aria-label="Aperçu de l’offre"></section>
+  </div>`;
+  const file=cadre.querySelector('.file-offres');
+  function montrer(id){
+    const [o,x]=vis.find(([o])=>o.id===id);
+    apercuId=id;
+    for(const b of file.querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.apercu===id));
+    const fiche=$('fiche');
+    fiche.innerHTML=carte(o,x,deja(o,x));
+    fiche.querySelector('.pick').remove();
+    fiche.querySelector('article').removeAttribute('data-row');
+    fiche.querySelector('article').prepend($('panorama').content.cloneNode(true));
+    if(o.u)fiche.querySelector('.sline').insertAdjacentHTML('beforebegin','<a class="consulter" target="_blank" rel="noopener" href="'+esc(lienOffre(o.u))+'">Voir l’offre ↗</a>');
+  }
+  file.onclick=e=>{
+    const b=e.target.closest('button');
+    if(!b)return;
+    montrer(b.dataset.apercu);
+    if($('fiche').getBoundingClientRect().top<32)cadre.scrollIntoView({block:'start'});
+  };
+  montrer(apercuId);
+  file.scrollTop=position;
+  const actif=file.querySelector('[aria-pressed=true]');
+  if(!precedent||actif.offsetTop<position||actif.offsetTop>position+file.clientHeight)file.scrollTop=actif.offsetTop;
+}
+
 function rendre(){
   // Le rendu remplace les contrôles. Retrouver la commande au clavier par ses attributs.
   const avant=document.activeElement;
   const cle=avant.id==='pickall'?'#pickall':avant.closest('#tabs a')?'#tabs a[aria-current]':
-    ['t','g','v','k','pick','act','id','s','view','bulk','m','to'].filter(k=>avant.dataset[k]!=null)
+    ['apercu','t','g','v','k','pick','act','id','s','view','bulk','m','to'].filter(k=>avant.dataset[k]!=null)
       .map(k=>'[data-'+k+'="'+CSS.escape(avant.dataset[k])+'"]').join('');
+  const top=document.querySelector('.top');
+  if(petitEcran()&&!top.querySelector('.panorama'))top.append($('panorama').content.cloneNode(true));
+  if(!petitEcran())top.querySelector('.panorama')?.remove();
   const groupes=refusParPersonne(),rejets=liste==='pasadapte';
   rendreOnglets(groupes);
   $('tiles').hidden=rejets;
@@ -1158,6 +1295,7 @@ function rendre(){
   $('count').innerHTML=`<b>${n}</b> offre${n>1?'s':''} sur ${base.length}`;
   $('fvoir').textContent=n?`Voir ${n} offre${n>1?'s':''}`:'Aucune offre : retire un filtre';
   if(!n){$('out').innerHTML=`<div class="empty">${liste==='atrier'&&!base.length?'Rien à trier : toutes les offres ont trouvé leur liste.':'Aucune offre ne correspond. Retire un filtre ou clique sur « Réinitialiser les filtres ».'}</div>`}
+  else if(vue==='split'&&!petitEcran())afficherApercu(vis,deja);
   else if(vue==='table'&&matchMedia('(min-width:761px)').matches){
     const tout=vis.length&&vis.every(([o])=>SEL.has(o.id));
     $('out').innerHTML=`<div class="tablebox" tabindex="0" role="region" aria-label="Tableau des offres"><table><thead><tr><th><input type="checkbox" class="pick" id="pickall" aria-label="Sélectionner toutes les offres affichées" ${tout?'checked':''}></th><th>Intitulé</th><th>Entreprise</th><th>Ville</th><th>Contrat</th><th>Heures</th><th>€ brut / mois</th><th>Publiée</th><th>Site</th><th>${liste==='atrier'?'Attribuer':'Statut'}</th></tr></thead><tbody>${vis.map(([o,x])=>ligne(o,x,deja(o,x))).join('')}</tbody></table></div>`}
@@ -1460,7 +1598,7 @@ const _enregistrer=Store.enregistrer;Store.enregistrer=function(){if(depuisCache
   const enCache=await Cache.lire();
   const frais=Store.charger();
   if(enCache&&enCache.offres&&!D){
-    D=enCache;vue=PREF.vue||'cards';prendreEtat(enCache.etat);depuisCache=true;afficherMaj(D,true);ouvrir()}
+    D=enCache;vue=PREF.vue||'split';prendreEtat(enCache.etat);depuisCache=true;afficherMaj(D,true);ouvrir()}
   let d;
   try{d=await frais}catch(err){
     if(D){afficherMaj(D,false);bandeau('Pas de connexion : offres du dernier passage affichées, les changements ne seront peut-être pas enregistrés.')}
@@ -1469,7 +1607,7 @@ const _enregistrer=Store.enregistrer;Store.enregistrer=function(){if(depuisCache
   // En test, isoler l’état affiché avant toute interaction pendant l’ouverture de la base.
   Cache.ecrire(MODE_TEST ? {...d,etat:copie(d.etat||{})} : d);
   const premier=!D;
-  D=d;if(premier)vue=PREF.vue||'cards';
+  D=d;if(premier)vue=PREF.vue||'split';
   if(premier){prendreEtat(d.etat);afficherMaj(D,false);ouvrir();return}
   // Des changements faits pendant l'affichage de la copie : on attend qu'ils soient enregistrés puis on relit l'état
   if(MODE_TEST && modifPendantCache)prendreEtat(ETAT); // Garder les clics locaux pendant l’actualisation.

@@ -544,6 +544,42 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .ftoggle{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
 }
 @media(min-width:1150px){body.has-bulk .bulk{left:calc(50% + var(--rail-width)/2);width:min(1120px,calc(100vw - var(--rail-width) - 48px))}}
+/* Menus individuels et classement par personne */
+.phone-name{display:none}
+#reason-dialog{width:min(450px,calc(100% - 24px));max-height:90dvh;border:1px solid var(--line);border-radius:18px;background:var(--surface);color:var(--ink);box-shadow:var(--shadow);padding:22px}
+#reason-dialog::backdrop{background:#07162eaa}
+#reason-form{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+#reason-form :is(p,small),#rejets p{margin:0;color:var(--muted);overflow-wrap:anywhere}
+#reason-form label{margin-top:7px;font-weight:600}
+#reason-form :is(select,textarea){font:inherit;font-size:16px;min-height:44px;width:100%;padding:10px;color:var(--ink);background:var(--bg);border:1px solid var(--control);border-radius:9px}
+#reason-form>div{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
+#reason-form button,#rejets button{padding:9px 13px;border:1px solid var(--control);background:var(--surface);border-radius:9px;min-height:44px;font-weight:600;cursor:pointer}
+#reason-form button[type=submit]{color:var(--on-accent);background:var(--accent);border-color:var(--accent)}
+#rejets{display:grid;gap:12px;min-width:0}
+#rejets details{background:var(--surface);border:1px solid var(--line);border-radius:14px;min-width:0}
+#rejets summary{cursor:pointer;font-size:16px;font-weight:600;padding:16px}
+#rejets summary span{float:right;color:var(--accent);padding:1px 10px;background:var(--accent-soft);border-radius:9px}
+#rejets .reject-list{padding:0 16px 10px}
+#rejets article{padding:16px 0;border-top:1px solid var(--line);overflow-wrap:anywhere;content-visibility:auto}
+#rejets article>*{margin:6px 0}
+#rejets article b{display:block;color:var(--warn)}
+#rejets article .note{white-space:pre-wrap;color:var(--ink)}
+#rejets article button{font-size:13px;margin-right:6px}
+@media(min-width:1150px){#rejets h2{display:none}.tabs a.tri{margin-left:0}}
+@media(max-width:760px){
+  .card .sline:has(.status){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .card .sline .menu{display:contents}
+  .card .menu .phone-name{display:inline}
+  .card .menu .desktop-name,.card .sline .status{display:none}
+  .card .sline .menu>button{grid-row:1;min-height:44px;font-size:14px;line-height:1.3;border:1px solid var(--accent);background:var(--accent-soft);padding:8px;color:var(--accent)}
+  .card .sline .menu>button[aria-expanded=true]{background:var(--accent);color:var(--on-accent)}
+  .card .sline :is(.relbtn,.stmeta,#pop){grid-column:1/-1;order:1}
+  .card .sline .menu #pop{grid-row:2;margin:0;gap:5px;scroll-margin-bottom:100px}
+  .card .sline #pop .st{text-align:left;padding-inline:14px;font-size:14px}
+  .card .sline #pop .st[aria-pressed=true]{background:var(--accent-soft);color:var(--accent)}
+  body:has(.card #pop) .ftoggle{visibility:hidden}
+  #reason-dialog{padding:16px}
+}
 </style>
 </head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
@@ -691,6 +727,7 @@ SOFTWARE.
   </div>
   <section class="tiles" id="tiles" aria-label="Suivi"></section>
 
+  <section id="rejets" hidden aria-label="Pas adapté"></section>
   <div class="main">
     <div class="fond" id="fond" hidden></div>
 <aside class="filters" id="filters" data-open="false" aria-label="Filtres">
@@ -758,6 +795,26 @@ SOFTWARE.
   </footer>
 </div>
 <div id="bulk" class="bulk" hidden role="region" aria-label="Offres sélectionnées"><span id="bulk-n"></span><div id="bulk-act"></div><button type="button" class="linkbtn" id="bulk-x">Tout désélectionner</button></div>
+<dialog id="reason-dialog" aria-labelledby="reason-title">
+  <form id="reason-form">
+    <h2 id="reason-title">Pas adapté</h2>
+    <p id="reason-context"></p>
+    <label for="reason">Pourquoi écarter ce type d’offre ?</label>
+    <select id="reason" required autofocus>
+      <option value="">Choisir un motif…</option>
+      <option>Ville ou distance</option><option>Salaire</option><option>Type de contrat</option>
+      <option>Intitulé de poste</option><option>Missions ou secteur</option>
+      <option>Horaires ou temps de travail</option><option>Télétravail</option>
+      <option>Expérience ou diplôme exigé</option><option>Compétences requises</option>
+      <option>Entreprise</option><option>Permis ou déplacements</option>
+      <option>Offre expirée ou doublon</option><option>Autre</option>
+    </select>
+    <label for="reason-note">Commentaire <small>(facultatif)</small></label>
+    <textarea id="reason-note" rows="3" placeholder="Par exemple, trajet de plus de 45 minutes"></textarea>
+    <small>Ce choix concerne la sélection uniquement. Les alertes restent inchangées.</small>
+    <div><button type="button" id="reason-cancel">Annuler</button><button type="submit">Confirmer</button></div>
+  </form>
+</dialog>
 <div id="toast" class="toast" hidden role="status"><span id="toast-t"></span><button type="button" id="toast-u">Annuler</button></div>
 
 <script>
@@ -930,12 +987,15 @@ const $=id=>document.getElementById(id);
 function estNouveau(o){const ref=depuis[liste];const arr=ETAT.arr[liste+'|'+o.id];
   return (arr&&arr>ref)||(o.recu&&o.recu>=ref.slice(0,10)&&!ETAT.st[liste+'|'+o.id])}
 
-function rendreOnglets(){
-  $('list-title').textContent=liste==='atrier'?'Offres à trier':'Offres de '+nomListe(liste);
+function rendreOnglets(groupes){
+  $('list-title').textContent=liste==='pasadapte'?'Pas adapté':liste==='atrier'?'Offres à trier':'Offres de '+nomListe(liste);
   const tous=[...D.listes.map(l=>l.id),'atrier'];
   $('tabs').innerHTML=tous.map(id=>{
     const n=offresListe(id).filter(o=>VISIBLES.includes(statutDe(o,id).s)).length;
-    return `<a href="#${id}" class="${id==='atrier'?'tri':''}" ${id===liste?'aria-current="page"':''}><span aria-hidden="true" class="initial">${id==='atrier'?'↳':esc(nomListe(id).slice(0,1).toUpperCase())}</span>${esc(nomListe(id))} <span class="n">${n}</span></a>`}).join('')}
+    return `<a href="#${id}" class="${id==='atrier'?'tri':''}" ${id===liste?'aria-current="page"':''}><span aria-hidden="true" class="initial">${id==='atrier'?'↳':esc(nomListe(id).slice(0,1).toUpperCase())}</span>${esc(nomListe(id))} <span class="n">${n}</span></a>`}).join('');
+  const total=[...groupes.values()].reduce((acc,g)=>acc+g.length,0);
+  $('tabs').insertAdjacentHTML('beforeend',`<a href="#pasadapte" ${liste==='pasadapte'?'aria-current="page"':''}><span class="initial" aria-hidden="true">×</span>Pas adapté <span class="n">${total}</span></a>`)
+}
 
 function rendreTuiles(base){
   const avec=base.map(o=>[o,statutDe(o,liste)]);
@@ -1006,7 +1066,7 @@ function badges(o,x,dejaIci){const b=[];
 
 function menuActions(o){
   const autres=[...D.listes.map(l=>l.id)].filter(id=>id!==liste);
-  return `<div class="menu"><button type="button" data-act="menu" data-id="${o.id}" aria-haspopup="true" aria-expanded="false">Déplacer ▾</button></div>`}
+  return `<div class="menu"><button type="button" data-act="menu" data-id="${o.id}" aria-haspopup="true" aria-expanded="false"><span class="desktop-name">Déplacer ▾</span><span class="phone-name">Partager ▾</span></button></div>`}
 function popMenu(btn,o){
   fermerPop();
   const autres=D.listes.map(l=>l.id).filter(id=>id!==liste&&!listesDe(o).includes(id));
@@ -1014,6 +1074,10 @@ function popMenu(btn,o){
   p.innerHTML=`<span class="lbl">Transférer à</span>${autres.map(id=>`<button type="button" data-act="transfer" data-to="${id}">${esc(nomListe(id))}</button>`).join('')}
     <hr><span class="lbl">Partager avec (garder aussi)</span>${autres.map(id=>`<button type="button" data-act="share" data-to="${id}">${esc(nomListe(id))}</button>`).join('')}
     <hr><button type="button" data-act="notme">Pas pour moi → À trier</button>`;
+  if(btn.dataset.act==='status-menu'){
+    p.innerHTML=btn.closest('.sline').querySelector('.status').innerHTML;
+    p.setAttribute('aria-label','Statut');
+  }
   p.dataset.id=o.id;btn.parentElement.appendChild(p);btn.setAttribute('aria-expanded','true');
   // Déplier dans la carte : le menu ne peut plus être coupé par le confinement CSS.
   p.scrollIntoView({block:'nearest'});
@@ -1029,7 +1093,8 @@ function carte(o,x,dejaIci){
   if(liste==='atrier'){
     bas=`<div class="assign"><span class="lbl">Pour qui ?</span>${D.listes.map(l=>`<button type="button" data-act="assign" data-to="${l.id}" data-id="${o.id}">${esc(l.nom)}</button>`).join('')}</div>`;
   }else{
-    bas=`<div class="status" role="group" aria-label="Statut">${STATUTS.slice(1).map(s=>`<button type="button" class="st s-${s.id}" data-act="st" data-s="${s.id}" data-id="${o.id}" aria-pressed="${x.s===s.id}">${esc(s.nom)}</button>`).join('')}</div>
+    bas=`<div class="menu phone-name"><button type="button" aria-expanded="false" aria-haspopup="true" data-act="status-menu" data-id="${o.id}">${x.s==='nouveau'?'Statut':esc(STATUTS.find(t=>t.id===x.s)?.nom||'Statut')} ▾</button></div>
+      <div class="status" role="group" aria-label="Statut">${STATUTS.slice(1).map(s=>`<button type="button" class="st s-${s.id}" data-act="st" data-s="${s.id}" data-id="${o.id}" aria-pressed="${x.s===s.id}">${esc(s.nom)}</button>`).join('')}</div>
       ${arelancer(x)?`<button type="button" class="relbtn" data-act="rel" data-id="${o.id}">J'ai relancé</button>`:''}
       ${menuActions(o)}${meta?`<span class="stmeta">${esc(meta)}</span>`:''}`;
   }
@@ -1062,7 +1127,16 @@ function rendre(){
   const cle=avant.id==='pickall'?'#pickall':avant.closest('#tabs a')?'#tabs a[aria-current]':
     ['t','g','v','k','pick','act','id','s','view','bulk','m','to'].filter(k=>avant.dataset[k]!=null)
       .map(k=>'[data-'+k+'="'+CSS.escape(avant.dataset[k])+'"]').join('');
-  rendreOnglets();
+  const groupes=refusParPersonne(),rejets=liste==='pasadapte';
+  rendreOnglets(groupes);
+  $('tiles').hidden=rejets;
+  document.querySelector('.main').hidden=rejets;
+  $('rejets').hidden=!rejets;
+  if(rejets){
+    SEL.clear();ORDRE=[];FILTRES=[];rendreSelection();afficherRefus(groupes);
+    if(avant.closest('#tabs a')||cle==='#tabs a[aria-current]')$('tabs').querySelector('[aria-current]')?.focus({preventScroll:true});
+    return
+  }
   const base=offresListe(liste);
   rendreTuiles(base);rendreFiltres(base);etiquettesActives();
   const avec=base.map(o=>[o,statutDe(o,liste)]).filter(([o,x])=>passe(o,x));
@@ -1092,6 +1166,10 @@ function rendre(){
   document.querySelectorAll('.seg.view button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===vue));
   rendreSelection();
   if(!avant.isConnected && cle){
+    if(petitEcran()&&avant.dataset.act==='st'){
+      const bouton=document.querySelector('[data-act="status-menu"][data-id="'+CSS.escape(avant.dataset.id)+'"]');
+      if(bouton){bouton.focus({preventScroll:true});return}
+    }
     const cible=[...document.querySelectorAll(cle)].find(b=>b.getClientRects().length);
     (cible||($('filters').dataset.open==='true'?$('fclose'):$('count'))).focus({preventScroll:true})
   }
@@ -1166,7 +1244,9 @@ document.addEventListener('click',e=>{
   if(k==='msh'){const to=b.dataset.to;enMasse('Partagées avec '+nomListe(to),o=>{setMem(o,[...new Set([...listesDe(o),to])]);ajouter(o,to)});return}
   if(k==='all'){FILTRES.forEach(id=>SEL.add(id));rendre();return}
   if(k==='liens'){if(menuMobile==='')rendreSelection();copierLiens();return}
-  if(k==='st'){const s=b.dataset.s;enMasse('Statut : '+STATUTS.find(x=>x.id===s).nom,o=>{const c=liste+'|'+o.id;const x=Object.assign({},ETAT.st[c]||{},{s});if(s==='postule'&&!x.dp)x.dp=auj();ETAT.st[c]=x})}
+  if(k==='st'){const s=b.dataset.s;
+    if(s==='pasadapte'){rendreSelection();demanderMotif([...SEL].map(offre).filter(Boolean));return}
+    enMasse('Statut : '+STATUTS.find(x=>x.id===s).nom,o=>{const c=liste+'|'+o.id;const x=statutSansMotif(ETAT.st[c],s);if(s==='postule'&&!x.dp)x.dp=auj();ETAT.st[c]=x})}
   if(k==='notme')enMasse('Renvoyées dans « À trier »',o=>setMem(o,listesDe(o).filter(l=>l!==liste)));
   if(k==='assign'){const to=b.dataset.to;enMasse('Ajoutées à '+nomListe(to),o=>{setMem(o,[...listesDe(o).filter(l=>l!=='atrier'),to]);ajouter(o,to)})}
 });
@@ -1191,10 +1271,90 @@ function action(msg,fn){
   $('toast-u').hidden=false;$('toast-t').textContent=msg;$('toast').hidden=false;clearTimeout(action.t);action.t=setTimeout(()=>{$('toast').hidden=true;annul=null},6000)}
 function offre(id){return D.offres.find(o=>o.id===id)}
 function setMem(o,l){ETAT.mem[o.id]=l.length?l:['atrier']}
+// Le statut reste propre au couple personne/offre, même pour les offres partagées.
+const refusDialog=$('reason-dialog');
+let refusEnCours=null;
+function demanderMotif(offres,personne=liste,edition=false){
+  if(!offres.length)return;
+  refusEnCours={offres,personne,edition};
+  const ancien=edition?statutDe(offres[0],personne):{};
+  $('reason-context').textContent=nomListe(personne)+' · '+(offres.length>1?offres.length+' offres sélectionnées':offres[0].t);
+  $('reason').value=ancien.motif||'';
+  $('reason-note').value=ancien.commentaire||'';
+  refusDialog.showModal()
+}
+$('reason-cancel').onclick=()=>refusDialog.close();
+refusDialog.onclose=()=>{refusEnCours=null;$('reason-form').reset()};
+$('reason-form').onsubmit=e=>{
+  e.preventDefault();
+  const {offres,personne,edition}=refusEnCours;
+  const motif=$('reason').value,commentaire=$('reason-note').value.trim();
+  refusDialog.close();
+  SEL.clear();ancre=null;menuMobile='';
+  action(edition?'Motif modifié':'Pas adapté · '+motif,()=>{
+    for(const o of offres){
+      const cle=personne+'|'+o.id;
+      ETAT.st[cle]={...ETAT.st[cle],s:'pasadapte',motif,commentaire};
+    }
+  })
+};
+function refusParPersonne(){
+  const groupes=new Map(D.listes.map(l=>[l.id,[]]));
+  const index=new Map(D.offres.map(o=>[String(o.id),o]));
+  for(const [cle,x] of Object.entries(ETAT.st)){
+    if(x.s!=='pasadapte')continue;
+    const i=cle.indexOf('|'),o=index.get(cle.slice(i+1));
+    if(o)groupes.get(cle.slice(0,i))?.push(o)
+  }
+  return groupes
+}
+function afficherRefus(groupes){
+  const zone=$('rejets');
+  const ouverts=new Set([...zone.querySelectorAll('details[open]')].map(d=>d.dataset.personne));
+  zone.innerHTML='<h2>Pas adapté</h2><p>Choisis une personne pour consulter ses offres et ses motifs.</p>'+
+    D.listes.map(({id,nom})=>{
+      const offres=groupes.get(id);
+      return `<details data-personne="${esc(id)}" ${ouverts.has(id)?'open':''}>
+        <summary>${esc(nom||id)} <span>${offres.length}</span></summary>
+        <div class="reject-list"></div></details>`
+    }).join('');
+  for(const d of zone.querySelectorAll('details')){
+    const id=d.dataset.personne;
+    const remplir=()=>{
+      const bloc=d.querySelector('.reject-list');
+      if(!d.open||bloc.childElementCount)return;
+      const offres=groupes.get(id);
+      bloc.innerHTML=offres.map(o=>{
+        const x=statutDe(o,id);
+        return `<article><h3>${o.u?`<a href="${esc(lienOffre(o.u))}" target="_blank" rel="noopener">${esc(o.t)}</a>`:esc(o.t)}</h3>
+        <p>${[o.e,o.v||o.vg,o.c].filter(Boolean).map(esc).join(' · ')}</p>
+        <b>${esc(x.motif||'Motif non renseigné')}</b>
+        ${x.commentaire?`<p class="note">${esc(x.commentaire)}</p>`:''}
+        <button type="button" data-edit="${esc(o.id)}">${x.motif?'Modifier':'Ajouter un motif'}</button>
+        <button type="button" data-restore="${esc(o.id)}">Retirer le statut</button></article>`
+      }).join('')||'<p>Aucune offre dans cette catégorie.</p>'
+    };
+    d.ontoggle=remplir;remplir()
+  }
+}
+$('rejets').onclick=e=>{
+  const b=e.target.closest('button');
+  if(!b)return;
+  const id=b.closest('details').dataset.personne;
+  const o=offre(b.dataset.edit||b.dataset.restore);
+  if(!o)return;
+  if(b.hasAttribute('data-edit'))demanderMotif([o],id,true);
+  else action('Statut retiré',()=>{ETAT.st[id+'|'+o.id]=statutSansMotif(statutDe(o,id),'nouveau')})
+};
+
+function statutSansMotif(x,s){
+  const {motif,commentaire,...suivi}=x||{};
+  return {...suivi,s}
+}
 function changerStatut(o,s){
   const k=liste+'|'+o.id,x=ETAT.st[k]||{s:'nouveau'};
   const nv=x.s===s?'nouveau':s;
-  const y=Object.assign({},x,{s:nv});
+  const y=statutSansMotif(x,nv);
   if(nv==='postule'&&!y.dp)y.dp=auj();
   ETAT.st[k]=y;
   return nv}
@@ -1202,9 +1362,14 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-act]');
   if(!b){if(!e.target.closest('.pop'))fermerPop();return}
   const act=b.dataset.act, id=b.dataset.id||b.closest('.pop')?.dataset.id, o=id&&offre(id);
-  if(act==='menu'){$('pop')&&$('pop').dataset.id===id?fermerPop():popMenu(b,o);return}
+  if(act==='menu'||act==='status-menu'){
+    if(b.getAttribute('aria-expanded')==='true')fermerPop();else popMenu(b,o);
+    return
+  }
   if(!o)return;
-  if(act==='st'){const s=b.dataset.s;let nv;action('',()=>{nv=changerStatut(o,s)});
+  if(act==='st'){const s=b.dataset.s;
+    if(s==='pasadapte'&&statutDe(o,liste).s!==s){fermerPop();demanderMotif([o]);return}
+    let nv;action('',()=>{nv=changerStatut(o,s)});
     $('toast-t').textContent=nv==='nouveau'?'Statut retiré':nv==='pasinteresse'?'Offre masquée (Pas intéressé)':nv==='pasadapte'?'Offre masquée (Pas adapté)':'Statut : '+STATUTS.find(x=>x.id===nv).nom+(VISIBLES.includes(nv)?'':' · offre masquée')}
   else if(act==='rel'){action('Relance notée',()=>{const k=liste+'|'+o.id,x=ETAT.st[k];x.n=(x.n||0)+1;x.dr=auj()})}
   else if(act==='transfer'){const to=b.dataset.to;fermerPop();action('Transférée à '+nomListe(to),()=>{setMem(o,[...listesDe(o).filter(l=>l!==liste),to]);ETAT.arr[to+'|'+o.id]=new Date().toISOString()})}
@@ -1214,11 +1379,14 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{
   const s=e.target.closest('select[data-act]');if(!s)return;const o=offre(s.dataset.id);if(!o||!s.value)return;
-  if(s.dataset.act==='st-sel')action('Statut : '+STATUTS.find(x=>x.id===s.value).nom,()=>{const k=liste+'|'+o.id;const x=Object.assign({},ETAT.st[k]||{},{s:s.value});if(s.value==='postule'&&!x.dp)x.dp=auj();ETAT.st[k]=x});
+  if(s.dataset.act==='st-sel'&&s.value==='pasadapte'){
+    s.value=statutDe(o,liste).s;demanderMotif([o]);return
+  }
+  if(s.dataset.act==='st-sel')action('Statut : '+STATUTS.find(x=>x.id===s.value).nom,()=>{const k=liste+'|'+o.id;const x=statutSansMotif(ETAT.st[k],s.value);if(s.value==='postule'&&!x.dp)x.dp=auj();ETAT.st[k]=x});
   if(s.dataset.act==='assign-sel'){const to=s.value;action('Ajoutée à la liste '+nomListe(to),()=>{setMem(o,[to]);ETAT.arr[to+'|'+o.id]=new Date().toISOString()})}
 });
 document.addEventListener('click',e=>{if(menuMobile&&e.target.isConnected&&!e.target.closest('#bulk')){menuMobile='';rendreSelection()}});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('fopen')){panneau(false);return}if(e.key==='Escape'&&menuMobile){const ancien=menuMobile;menuMobile='';rendreSelection();document.querySelector('#bulk [data-m="'+ancien+'"]')?.focus();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
+document.addEventListener('keydown',e=>{if(refusDialog.open)return;if(e.key==='Escape'&&document.body.classList.contains('fopen')){panneau(false);return}if(e.key==='Escape'&&menuMobile){const ancien=menuMobile;menuMobile='';rendreSelection();document.querySelector('#bulk [data-m="'+ancien+'"]')?.focus();return}if(e.key==='Escape'){if($('pop'))fermerPop();else if(SEL.size){SEL.clear();ancre=null;rendre()}}});
 $('toast-u').onclick=()=>{if(annul){annul();annul=null}$('toast').hidden=true};
 
 /* Filtres */
@@ -1258,8 +1426,11 @@ $('more').onclick=()=>{limite+=PAGE;rendre()};
 /* Navigation entre listes (#julien, #nour…) et repère « Nouveau » */
 let voulu='';
 function ouvrir(){
-  const ids=[...D.listes.map(l=>l.id),'atrier'];
+  if(refusDialog.open)refusDialog.close();
+  fermerPop();clearTimeout(majF.t);
+  const ids=[...D.listes.map(l=>l.id),'atrier','pasadapte'];
   const h=voulu||location.hash.slice(1);liste=ids.includes(h)?h:(ids.includes(PREF.liste)?PREF.liste:'julien');
+  if(liste==='pasadapte'){limite=PAGE;rendre();return}
   PREF.liste=liste;
   if(!depuis[liste]){const prec=PREF.vus[liste];depuis[liste]=prec||new Date(new Date(D.maj).getTime()-JOUR).toISOString();PREF.vus[liste]=new Date().toISOString()}
   ecrire(CLE_PREF,PREF);chargerFiltres();SEL.clear();ancre=null;limite=PAGE;rendre()}
@@ -1305,7 +1476,7 @@ const _enregistrer=Store.enregistrer;Store.enregistrer=function(){if(depuisCache
   else if(modifPendantCache){await envoi;try{prendreEtat(JSON.parse(await appel('getEtat')))}catch(e){prendreEtat(d.etat)}}
   else prendreEtat(d.etat);
   depuisCache=false;afficherMaj(D,false);
-  if(!D.listes.some(l=>l.id===liste)&&liste!=='atrier')ouvrir();else rendre();
+  if(!D.listes.some(l=>l.id===liste)&&liste!=='atrier'&&liste!=='pasadapte')ouvrir();else rendre();
 })();
 </script>
 </body></html>

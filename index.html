@@ -36,7 +36,7 @@ button,select,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .num{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .muted{color:var(--muted)}
-.lbl{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.lbl{font-size:12.5px;color:var(--muted);font-weight:600}
 
 /* En-tête */
 .top{display:flex;flex-wrap:wrap;gap:6px 20px;align-items:baseline;justify-content:space-between}
@@ -114,9 +114,9 @@ button.tile{font:inherit;color:inherit}
 .range output{font:500 12.5px var(--f-mono);white-space:nowrap;min-width:84px;text-align:right}
 .hrow{display:flex;gap:6px;align-items:center;font-size:13px;flex-wrap:wrap}
 .hrow .muted{white-space:nowrap}
-.filters .hrow input{border-color:var(--control);min-height:36px}
+#filters .hrow input{border-color:var(--control);min-height:36px}
 .filters .chip{max-width:100%;overflow-wrap:anywhere}
-@media(max-width:960px),(pointer:coarse){.filters .hrow input{min-height:44px}}
+@media(max-width:960px),(pointer:coarse){#filters .hrow input{min-height:44px;font-size:16px}}
 .hrow input{width:64px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--bg)}
 .check{display:flex;gap:7px;align-items:center;font-size:13px;color:var(--muted);cursor:pointer}
 .check input{accent-color:var(--accent)}
@@ -191,7 +191,7 @@ details.more .fgroup+.fgroup{margin-top:14px}
 .tablebox{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:13.5px}
 th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap;background:var(--bg);position:sticky;top:0}
+th{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap;background:var(--bg);position:sticky;top:0}
 tr:last-child td{border-bottom:0}
 td.t{min-width:220px;max-width:420px}
 td.e{min-width:130px}
@@ -298,7 +298,7 @@ button,input,select{scroll-margin-block:50px}
 @media(max-width:960px){.filter-title{display:none}.filters{border-radius:18px 18px 0 0}.ffoot{z-index:3}}
 .cards{gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
 .card,.card.sel{border-radius:var(--radius);padding:var(--gap);gap:12px;box-shadow:var(--lift)}
-.card.is-new{border-color:var(--line);box-shadow:inset 3px 0 var(--accent),var(--lift)}
+.card.is-new{border-color:var(--line)}
 .card:focus-within,.card:hover{border-color:var(--accent)}
 .card.sel{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .card h3{font-size:17px;line-height:1.28;letter-spacing:-.015em;overflow-wrap:anywhere}
@@ -327,7 +327,7 @@ button,input,select{scroll-margin-block:50px}
 .seg button[aria-pressed=true]{background:var(--accent);color:var(--on-accent)}
 .seg .ic{width:16px;height:16px}
 .tablebox{border-radius:var(--radius);box-shadow:var(--lift);max-height:calc(100dvh - 110px)}
-.tablebox th{background:var(--accent-soft);color:var(--ink);z-index:1;letter-spacing:.025em}
+.tablebox th{background:var(--accent-soft);color:var(--ink);z-index:1}
 .tablebox td{vertical-align:middle;line-height:1.4}
 .tablebox tr:not(.sel):hover td{background:var(--bg)}
 .tablebox td:nth-child(7){font-weight:600;font-variant-numeric:tabular-nums}
@@ -342,7 +342,6 @@ button,input,select{scroll-margin-block:50px}
   .tablebox td select{max-width:114px}
 }
 .bulk,.toast{box-shadow:var(--shadow);border-radius:var(--radius)}
-.bulk{border-top:3px solid var(--accent)}
 .bulk #bulk-n{color:var(--accent);font-weight:700}
 .bulk .st{padding-inline:10px}
 .toast button{color:var(--on-accent);background:var(--accent);padding:9px 14px}
@@ -406,7 +405,7 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   #mode-test:not([hidden])~.wrap .rail{top:var(--test-height)}
   .brand{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:700;letter-spacing:-.7px;padding:27px 16px}
   .brand .ic{width:34px;height:34px;background:#a5d9ff;color:var(--rail);border-radius:11px;padding:6px}
-  .rail-label{display:block;color:#a8bedf;letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:700;padding:18px 22px 10px}
+  .rail-label{display:block;color:#a8bedf;font-size:13px;font-weight:600;padding:18px 22px 10px}
   .tabs{flex-direction:column;gap:6px;overflow:visible;border:0;padding:0 12px 24px}
   .tabs a,.tabs a.tri{padding:9px 10px;border:0;margin:0;color:var(--rail-text);border-radius:10px;overflow-wrap:anywhere;min-height:50px;gap:8px;font-size:14px}
   .tabs a:hover{background:#20395e;color:white}
@@ -444,7 +443,7 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .tiles button.tile{display:flex;align-items:center;padding:6px 10px;gap:6px;min-height:44px;flex-shrink:0}
   .tiles .tile .lg{display:none}.tiles .tile .ct{display:inline}
   .tiles .tile b{font-size:18px}.tiles button.tile .ic{width:24px;height:24px;padding:4px;border-radius:6px}}
-.filters .lbl{color:var(--ink);font-size:13px;font-weight:650;letter-spacing:0;text-transform:none}
+#filters .lbl{color:var(--ink);font-size:13px;font-weight:650}
 .filter-title{font-size:19px;letter-spacing:-.02em}
 .filters .field{background:var(--surface);border-radius:10px}
 .filters .chip{border-radius:7px;gap:6px;line-height:1.25}
@@ -517,7 +516,6 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
   .card h3{font-size:17px}
   .card .who,.card .desc{font-size:13px}
   .card .status{gap:5px}
-  .card .b{font-size:11px}
 }
 @media(max-width:365px){.card .status{grid-template-columns:1fr 1fr}.card .facts .pay .num{font-size:13px}}
 @container(max-width:1010px){
@@ -565,7 +563,7 @@ body.has-bulk .card,body.has-bulk tr{scroll-margin-bottom:calc(var(--bulk-h,160p
 #rejets article b{display:block;color:var(--warn)}
 #rejets article .note{white-space:pre-wrap;color:var(--ink)}
 #rejets article button{font-size:13px;margin-right:6px}
-@media(min-width:1150px){#rejets h2{display:none}.tabs a.tri{margin-left:0}}
+@media(min-width:1150px){.tabs a.tri{margin-left:0}}
 @media(max-width:760px){
   .card .sline:has(.status){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .card .sline .menu{display:contents}
@@ -623,7 +621,7 @@ body{font-family:"Segoe UI",system-ui,sans-serif}
 #fiche .menu{margin:0}
 #fiche .st{min-height:36px}
 @media(min-width:1150px){
-  .tabs a[aria-current=page]{color:#70f9de;box-shadow:inset 3px 0 #52efd0}
+  .tabs a[aria-current=page]{color:#70f9de}
   .wrap{gap:15px;padding-top:17px}
   .top h1{letter-spacing:-.04em}
   .rail .lyon{opacity:.6}.wrap:has(.explorer) .lyon{display:none}
@@ -642,9 +640,8 @@ body{font-family:"Segoe UI",system-ui,sans-serif}
 @media(min-width:761px){.top .panorama{display:none}}
 @media(prefers-reduced-motion:no-preference){.mini-offre,.consulter{transition:background .16s,border-color .16s}#fiche .identity{animation:apparition .18s ease-out}@keyframes apparition{from{opacity:.5;transform:translateY(4px)}}}
 
-.mini-offre small span{display:inline}
+.mini-offre small span{display:inline;font-size:inherit}
 .mini-offre small em{font-style:normal;color:var(--accent);font-weight:650}
-.mini-offre:has(.pick:checked){box-shadow:inset 4px 0 var(--accent)}
 #fiche .facts .pay .num{font-size:clamp(16px,4.6cqi,22px)}
 @media(max-width:760px){.top .panorama{height:auto;max-height:92px}.top{padding-bottom:min(29vw,98px)}}
 @media(min-width:761px) and (max-height:840px){#fiche .panorama{height:104px}.file-offres{max-height:490px}}
@@ -682,10 +679,10 @@ html{scroll-padding-bottom:85px}
 .wrap>.tiles button.tile[aria-pressed=true]{outline:0;background:var(--accent-soft);color:var(--accent)}
 .recherche,.searchbox{display:flex;align-items:center;gap:10px;min-width:0}
 .searchbox{flex:1;border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:0 14px;color:var(--muted)}
-.searchbox:focus-within{border-color:var(--accent)}
+.searchbox:focus-within{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:-1px}
 #q{font:inherit;font-size:15px;min-width:0;width:100%;height:44px;outline:none;border:none;background:none;color:var(--ink);caret-color:var(--accent)}
 #q::placeholder{color:var(--muted)}
-body .wrap #ftoggle{display:inline-flex;position:static;visibility:visible;min-height:46px;padding:8px 15px;flex:none;border-radius:11px;background:var(--accent);color:var(--on-accent);font-weight:650;box-shadow:none}
+body .wrap #ftoggle{display:inline-flex;position:static;z-index:auto;visibility:visible;min-height:46px;padding:8px 15px;flex:none;border-radius:11px;background:var(--accent);color:var(--on-accent);font-weight:650;box-shadow:none}
 .results{gap:10px}
 .rbar .left{flex:1;min-width:0;flex-wrap:wrap}
 .rbar .count{white-space:nowrap;font-size:14px}
@@ -728,18 +725,18 @@ dialog.sheet .fhead{display:flex;align-items:center;padding:10px 18px;margin:0;f
 #pane #tiles .tile .ct{display:none}
 #pane .theme{margin-bottom:16px}
 #pane .profil-mobile .btn{min-height:46px}
-#pane .profil-mobile h3{margin:0 0 10px}
-#pop .st small{display:block;font-weight:400;color:var(--muted)}
+#pane .profil-mobile h2{margin:0 0 10px;font-size:18px}
+#pop .st small{display:block;font-size:12px;font-weight:400;color:var(--muted)}
 #pop .st[aria-pressed=true] small{color:inherit}
 #pop .st{text-align:left}
 .explorer{grid-template-columns:minmax(265px,.82fr) minmax(0,1.3fr);gap:16px;--hauteur:max(385px,calc(100dvh - 308px));align-items:start}
 .file-offres{height:var(--hauteur);max-height:none;align-content:start;scroll-padding-block:3px}
 .mini-offre{gap:11px;border-radius:12px}
 .mini-offre .pick{width:19px;height:19px;margin-top:14px}
-.mini-offre:has(.pick:checked){box-shadow:none;border-color:var(--accent)}
+.mini-offre:has(.pick:checked){border-color:var(--accent)}
 .mini-offre button:focus-visible{outline-offset:-1px}
 .mini-offre strong{font-size:16px}
-#fiche{min-width:0;border-radius:16px;scroll-margin-top:44px}
+#fiche{position:relative;min-width:0;border-radius:16px;scroll-margin-top:44px}
 #fiche .card{padding:0;gap:0;display:flex;max-height:var(--hauteur);border-radius:16px}
 #fiche .lecture{min-height:0;overflow:auto;scrollbar-width:thin;padding:16px;display:flex;flex-direction:column;gap:12px}
 #fiche .lecture>*{flex:none}
@@ -767,7 +764,8 @@ dialog.sheet .fhead{display:flex;align-items:center;padding:10px 18px;margin:0;f
 @media(max-width:960px){
   .wrap>.tiles button.tile .ic{display:none}
   .wrap .rail{display:none}
-  .wrap .top>div:first-of-type,.wrap .top #options{display:none!important}
+  .wrap .top #options{display:none!important}
+  .wrap .top>div:first-of-type{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .courant{display:inline-flex;align-items:center;gap:10px;min-height:44px;background:transparent;border:0;padding:0;font-size:20px;letter-spacing:-.02em}
   .courant .ic:first-child{width:32px;height:32px;background:var(--accent);color:var(--on-accent);padding:6px;border-radius:10px}
   .wrap .top{background:var(--bg);color:var(--ink);margin:0;padding:0;position:sticky;top:var(--test-height);z-index:23;isolation:auto;overflow:visible}
@@ -791,7 +789,7 @@ dialog.sheet .fhead{display:flex;align-items:center;padding:10px 18px;margin:0;f
   .results{gap:8px}
   .wrap .rbar{gap:7px}
   .rbar .right label{display:none}
-  .rbar .right #tri{max-width:45vw;font-size:13px}
+  .rbar .right #tri{max-width:50vw;font-size:16px}
   .rbar .left .count{font-size:13px}
   .rbar .left:has(.active){flex-basis:100%}
   .searchbox{padding-inline:10px;gap:7px}
@@ -810,7 +808,7 @@ dialog.sheet .fhead{display:flex;align-items:center;padding:10px 18px;margin:0;f
   .cards .card .menu #pop{scroll-margin:88px 0 100px}
   #bulk .mb-sub{flex-wrap:wrap;white-space:normal;gap:3px 8px}
 }
-@media(max-width:360px){.rbar .right #tri{max-width:42vw}.searchbox .ic{display:none}.wrap #ftoggle .ic{display:none}}
+@media(max-width:360px){.searchbox .ic{display:none}.wrap #ftoggle .ic{display:none}}
 @media(prefers-reduced-motion:no-preference){dialog.sheet[open]{animation:arrivee .17s cubic-bezier(.16,1,.3,1)}@keyframes arrivee{from{transform:translateY(12px);opacity:.5}}}
 
 #fiche .sline .menu.phone-name{display:contents}
@@ -844,8 +842,26 @@ dialog.sheet .fhead{display:flex;align-items:center;padding:10px 18px;margin:0;f
 }
 #pane #tiles .tile.hot .ic{color:var(--on-accent)}
 #filters #actives-p[hidden]{display:none}
-@media(max-width:960px){#rejets>h2{display:none}}
-
+/* Lisibilité et accès */
+#fiche .facts>div{gap:2px}
+.fgroup>details.more{border-top:0;padding-top:0}
+.tablebox th:last-child,.tablebox td:last-child{box-shadow:none}
+@media(min-width:761px){
+  .cards .card .desc{max-width:68ch;-webkit-line-clamp:4;text-wrap:pretty}
+  .card.sel :is(.b-new,.menu>button){background:var(--surface)}
+  .cards .menu:has(#pop){display:contents}
+  .cards .menu:has(#pop)>button{margin-left:auto}
+  .cards .menu #pop{order:1;flex:0 0 100%;margin:0}
+  .bulk #bulk-act{flex:1 0 100%}
+  .bulk select{min-height:34px;font-size:13px;font-weight:500;border-color:var(--control)}
+}
+@media(min-width:761px) and (pointer:coarse),(min-width:761px) and (max-width:960px){.bulk select{min-height:44px}}
+@container(max-width:1010px){
+  .tablebox td.t{min-width:143px}
+  .tablebox td:nth-child(5){min-width:54px}
+  .tablebox td:nth-child(6){min-width:50px}
+  .tablebox th:last-child,.tablebox td:last-child{box-shadow:-1px 0 var(--line),-7px 0 9px -3px #0004}
+}
 </style></head><body>
 <!-- Lucide https://github.com/lucide-icons/lucide • tracés regroupés en symboles
 ISC License
@@ -981,7 +997,7 @@ SOFTWARE.
       <button type="button" data-mode="light" title="Clair" aria-label="Clair"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></button>
       <button type="button" data-mode="dark" title="Sombre" aria-label="Sombre"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></button>
     </div>
-    <div class="profil-mobile"><h3 id="monNom"></h3><button data-hub="tabs" class="btn">Changer de liste</button><button data-hub="guide" class="btn">Aide et raccourcis</button><p id="actualisation"></p></div></div>
+    <div class="profil-mobile"><h2 id="monNom"></h2><button data-hub="tabs" class="btn">Changer de liste</button><button data-hub="guide" class="btn">Aide et raccourcis</button><p id="actualisation"></p></div></div>
     <p class="demo" id="demo" hidden></p>
   </header>
 
@@ -1040,6 +1056,7 @@ SOFTWARE.
 <div class="ffoot"><button type="button" id="reset">Réinitialiser</button><button type="button" id="fvoir">Voir les offres</button></div>
 </dialog>
     <section class="results" aria-label="Résultats">
+      <h2 class="lecteur">Résultats</h2>
       <div class="recherche">
         <label class="searchbox"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><input id="q" disabled type="search" aria-label="Rechercher une offre" placeholder="Poste, entreprise, ville…" autocomplete="off"></label>
         <button type="button" class="btn ftoggle" id="ftoggle" disabled aria-controls="filters" aria-haspopup="dialog" aria-expanded="false">Filtres</button>
@@ -1050,7 +1067,7 @@ SOFTWARE.
           <span id="actives" style="display:contents"></span>
         </div>
         <div class="right">
-          <label class="lbl" for="tri" style="text-transform:none;letter-spacing:0;font-weight:500">Trier</label>
+          <label class="lbl" for="tri">Trier</label>
           <select class="sel" id="tri">
             <option value="date">Plus récentes</option><option value="strict" id="strictDate" hidden>Date stricte</option>
             <option value="sal">Salaire décroissant</option>
@@ -1098,7 +1115,7 @@ SOFTWARE.
 <dialog id="scope" class="sheet" aria-labelledby="scope-title">
 <h2 id="scope-title">Quelles offres inclure ?</h2><p id="scope-desc"></p>
 <button type="button" class="btn" id="only-visible"></button><button type="button" class="btn" id="scope-all"></button><button type="button" class="btn" id="scope-cancel">Annuler</button></dialog>
-<div id="bulk" class="bulk" hidden role="region" aria-label="Offres sélectionnées"><span id="bulk-n"></span><div id="bulk-act"></div><button type="button" class="linkbtn" id="bulk-x">Tout désélectionner</button></div>
+<div id="bulk" class="bulk" hidden role="region" aria-label="Offres sélectionnées"><span id="bulk-n"></span><button type="button" class="linkbtn" id="bulk-x">Tout désélectionner</button><div id="bulk-act"></div></div>
 <dialog id="reason-dialog" aria-labelledby="reason-title">
   <form id="reason-form">
     <h2 id="reason-title">Pas adapté</h2>
@@ -1344,9 +1361,9 @@ function rendreTuiles(base){
   const [nouv,atraiter,semaine,rel,ent]=['nouv','atraiter','semaine','rel','ent'].map(compte);
   if(liste==='atrier'){$('tiles').innerHTML=`<div class="tile" style="grid-column:1/-1"><b class="num">${base.length}</b><span>offres qu'aucune règle n'a pu attribuer. Choisis pour qui elles sont : elles partent dans la bonne liste.</span></div>`;return}
   const T=(id,n,long,court,cls='')=>`<button type="button" title="${esc(long)}" aria-label="${n} ${esc(long)}" class="tile ${cls}" data-t="${id}" aria-pressed="${tuile===id}"><svg class="ic" aria-hidden="true"><use href="#i-${({nouv:'inbox',atraiter:'list-checks',semaine:'send',rel:'clock-3',ent:'calendar-days'})[id]}"/></svg><b class="num">${n}</b><span class="lg">${long}</span><span class="ct">${court}</span></button>`;
-  $('tiles').innerHTML=T('nouv',nouv,'nouvelles depuis ta dernière visite','nouvelles')+T('atraiter',atraiter,'à traiter','à traiter')
+  $('tiles').innerHTML=T('nouv',nouv,'nouvelle'+(nouv>1?'s':'')+' depuis ta dernière visite','nouvelle'+(nouv>1?'s':''))+T('atraiter',atraiter,'à traiter','à traiter')
     +T('rel',rel,'à relancer','à relancer',rel?'hot':'')+T('ent',ent,'entretien'+(ent>1?'s':'')+' en cours','entretien'+(ent>1?'s':''))
-    +T('semaine',semaine,'candidatures ces 7 derniers jours','candidatures (7 j)');
+    +T('semaine',semaine,'candidature'+(semaine>1?'s':'')+' ces 7 derniers jours','candidature'+(semaine>1?'s':'')+' (7 j)');
   $('tiles').querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{
     tuile=tuile===b.dataset.t?'':b.dataset.t;
     fermerHub();limite=PAGE;rendre();
@@ -1423,11 +1440,11 @@ function badges(o,x,dejaIci){const b=[];
 
 function menuActions(o){
   const autres=[...D.listes.map(l=>l.id)].filter(id=>id!==liste);
-  return `<div class="menu"><button type="button" data-act="menu" data-id="${o.id}" aria-haspopup="true" aria-expanded="false"><span class="desktop-name">Partager ▾</span><span class="phone-name">Partager ▾</span></button></div>`}
+  return `<div class="menu"><button type="button" data-act="menu" data-id="${o.id}" aria-expanded="false"><span class="desktop-name">Partager ▾</span><span class="phone-name">Partager ▾</span></button></div>`}
 function popMenu(btn,o){
   fermerPop();
   const autres=D.listes.map(l=>l.id).filter(id=>id!==liste&&!listesDe(o).includes(id));
-  const p=document.createElement('div');p.className='pop';p.id='pop';
+  const p=document.createElement('div');p.className='pop';p.id='pop';p.setAttribute('role','group');p.setAttribute('aria-label','Partager');
   p.innerHTML=`<span class="lbl">Partager et garder ici</span>${autres.map(id=>`<button type="button" data-act="share" data-to="${id}">${esc(nomListe(id))}</button>`).join('')||'<small>Déjà dans toutes les listes.</small>'}
     <hr><span class="lbl">Transférer et retirer d’ici</span>${autres.map(id=>`<button type="button" data-act="transfer" data-to="${id}">${esc(nomListe(id))}</button>`).join('')}
     <hr><button type="button" data-act="notme">Retirer de cette liste${listesDe(o).some(l=>l!==liste&&l!=='atrier')?' · garder ailleurs':' → À trier'}</button>`;
@@ -1454,7 +1471,7 @@ function carte(o,x,dejaIci){
   if(liste==='atrier'){
     bas=`<div class="assign"><span class="lbl">Pour qui ?</span>${D.listes.map(l=>`<button type="button" data-act="assign" data-to="${l.id}" data-id="${o.id}">${esc(l.nom)}</button>`).join('')}</div>`;
   }else{
-    bas=`<div class="menu phone-name"><button type="button" aria-expanded="false" aria-haspopup="true" data-act="status-menu" data-id="${o.id}">${x.s==='nouveau'?'Statut':esc(STATUTS.find(t=>t.id===x.s)?.nom||'Statut')} ▾</button></div>
+    bas=`<div class="menu phone-name"><button type="button" aria-expanded="false" data-act="status-menu" data-id="${o.id}">${x.s==='nouveau'?'Statut':esc(STATUTS.find(t=>t.id===x.s)?.nom||'Statut')} ▾</button></div>
       <div class="status" role="group" aria-label="Statut">${STATUTS.slice(1).map(s=>`<button type="button" class="st s-${s.id}" data-act="st" data-s="${s.id}" data-id="${o.id}" aria-pressed="${x.s===s.id}">${esc(s.nom)}</button>`).join('')}</div>
       ${arelancer(x)?`<button type="button" class="relbtn" data-act="rel" data-id="${o.id}">J'ai relancé</button>`:''}
       ${menuActions(o)}${meta?`<span class="stmeta">${esc(meta)}</span>`:''}`;
@@ -1567,7 +1584,8 @@ function afficherApercu(vis,deja){
   montrer(apercuId);
   file.scrollTop=position;
   const actif=file.querySelector('[aria-pressed=true]');
-  if(!precedent||actif.offsetTop<position||actif.offsetTop>=position+file.clientHeight)file.scrollTop=actif.offsetTop;
+  const haut=actif.parentElement.offsetTop;
+  if(!precedent||haut<position||haut>=position+file.clientHeight)file.scrollTop=haut;
   if(suite)actif.focus({preventScroll:true});
 }
 
@@ -1657,7 +1675,7 @@ let menuMobile='';
 new ResizeObserver(()=>document.documentElement.style.setProperty('--bulk-h',$('bulk').offsetHeight+'px')).observe($('bulk'));
 matchMedia('(max-width:760px)').addEventListener('change',()=>{menuMobile='';if(D)rendre()});
 function rendreSelectionMobile(k,autres){
-  const btn=(id,nom)=>`<button type="button" data-bulk="mmenu" data-m="${id}" aria-haspopup="true" aria-expanded="${menuMobile===id}">${nom} ▾</button>`;
+  const btn=(id,nom)=>`<button type="button" data-bulk="mmenu" data-m="${id}" aria-expanded="${menuMobile===id}">${nom} ▾</button>`;
   const item=(attrs,txt)=>`<button type="button" ${attrs}>${esc(txt)}</button>`;
   let pop='';
   if(menuMobile==='st')pop=liste==='atrier'
@@ -1808,7 +1826,7 @@ function refusParPersonne(){
 function afficherRefus(groupes){
   const zone=$('rejets');
   const ouverts=new Set([...zone.querySelectorAll('details[open]')].map(d=>d.dataset.personne));
-  zone.innerHTML='<h2>Pas adapté</h2><p>Choisis une personne pour consulter ses offres et ses motifs.</p>'+
+  zone.innerHTML='<h2 class="lecteur">Offres par personne</h2><p>Choisis une personne pour consulter ses offres et ses motifs.</p>'+
     D.listes.map(({id,nom})=>{
       const offres=groupes.get(id);
       return `<details data-personne="${esc(id)}" ${ouverts.has(id)?'open':''}>

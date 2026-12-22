@@ -850,7 +850,7 @@ const VERO_VENTE=/vend|caiss|conseill|employe.{0,15}(rayon|libre|commerce)|equip
 const VERO_ENFANT=/jouet|puericult|bebe|naissance|king jouet|joueclub|joue club|grande recre|picwic|maxi.?toys|toys|smyths|aubert|orchestra|natalys|vertbaudet/;
 const pourVero=(t,e)=>{const s=norm(t);if(VERO_NON.test(s))return false;
   if(VERO_VENTE.test(s)&&!/restauration|entretien|creche|petite enfance|scolaire/.test(s))return VERO_ENFANT.test(s+' '+norm(e));return true};
-const listesDe=o=>ETAT.mem[o.id]||((o.l==='julien'&&!pourJulien(o.t))||(o.l==='yasmine'&&!pourYasmine(o.t))||(o.l==='vero'&&!pourVero(o.t,o.e))?[]:[o.l]);
+const listesDe=o=>ETAT.mem[o.id]||((o.l==='julien'&&!pourJulien(o.t))||(o.l==='yasmine'&&!pourYasmine(o.t))||(o.l==='vero'&&!pourVero(o.t,o.e)&&!secteurVero(o))?[]:[o.l]);
 const statutDe=(o,l)=>ETAT.st[l+'|'+o.id]||{s:'nouveau'};
 function arelancer(x){if(x.s!=='postule'||!x.dp)return false;const n=x.n||0;
   if(n===0)return jours(x.dp)>=7; if(n===1)return jours(x.dr)>=7; return false}
@@ -863,7 +863,40 @@ let F=filtresDefaut();
 function chargerFiltres(){F=Object.assign(filtresDefaut(),PREF.filtres[liste]||{});tuile=''}
 function garderFiltres(){PREF.filtres[liste]=F;ecrire(CLE_PREF,PREF)}
 
-function offresListe(l){return D.offres.filter(o=>listesDe(o).includes(l))}
+// Règles d'affichage de Véro uniquement. Les affectations et candidatures restent intactes.
+const motsVero=v=>norm(v).replace(/\bst\b/g,'saint').replace(/[^a-z0-9]+/g,' ').trim();
+const horsZoneVero=/\b(?:saint symphorien(?: sur coise)?|(?:la )?grand croix|saint galmier|bellegarde en forez|saint just saint rambert|planfoy)\b/;
+function secteurVero(o){
+  const t=motsVero(o.t), contexte=motsVero([o.t,o.e,o.desc].join(' '));
+  return !VERO_NON.test(t) && (/\b(?:serveur|serveuse|equipier de restauration|agent de restauration|commis de salle|service en salle|service (?:en |de )?restauration|employe polyvalent de restauration)\b/.test(t) ||
+    (/\b(?:ehpad|maison de retraite|residence pour personnes agees)\b/.test(contexte) &&
+    /\b(?:ash|agent de service|agent des services|agent hotelier|agent de soins|auxiliaire de vie|aide a la personne|service a la personne|assistant de vie|accompagnant educatif et social)\b/.test(t)));
+}
+function crecheVero(o){
+  const s=motsVero([o.t,o.e,o.desc].join(' '));
+  if(!/\b(?:creches?|multi accueil|halte garderie|petite enfance)\b/.test(s))return '';
+  if(/\b(?:mairie|ville de|ccas|cias|municipal\w*|communale?s?|intercommunal\w*|creches? publiques?|fonction publique|collectivite territoriale)\b/.test(s))return 'publique';
+  return /\b(?:creches? privees?|creches? associatives?|babilou|people baby|peoplebaby|people and baby|les petits chaperons rouges|la maison bleue)\b/.test(s)?'privee':'';
+}
+function visibleVero(o){
+  if(['postule','entretien','refuse'].includes(statutDe(o,'vero').s))return true;
+  if(horsZoneVero.test(motsVero(o.v))||horsZoneVero.test(motsVero(o.vg)))return false;
+  if(/partiel|mi temps/.test(motsVero(o.tp))&&!/plein|complet/.test(motsVero(o.tp)))return false;
+  const temps=motsVero([o.tp,o.t,o.c,o.desc].join(' '));
+  if(/\b(?:mi temps|temps partiel|partiel|demi temps)\b/.test(temps)&&!/\b(?:temps plein|temps complet)\b/.test(temps))return false;
+  const h=Number(String(o.h).replace(',','.'));
+  if(h>0&&h<35&&!/plein|complet/.test(norm(o.tp)))return false;
+  return crecheVero(o)!=='privee';
+}
+function offresListe(l){
+  if(l!=='vero')return D.offres.filter(o=>listesDe(o).includes(l));
+  return D.offres.filter(o=>{
+    const ids=listesDe(o);
+    // Inclure les services locaux non attribués, sans toucher à la liste partagée.
+    const local=o.l==='atrier'&&!ETAT.mem[o.id]&&/^(?:42000 |42100 |42230 )?saint etienne(?: 42\d{3}| 42)?$/.test(motsVero(o.v||o.vg));
+    return (ids.includes(l)||(local&&secteurVero(o)))&&visibleVero(o);
+  });
+}
 // Tuile choisie : on montre exactement les offres qu'elle compte, sans les autres filtres
 const TUILES={
   nouv:{nom:'Nouvelles',f:(o,x)=>estNouveau(o)},
@@ -962,6 +995,7 @@ function salaireTxt(o){if(o.smin==null)return '<dd class="na">non précisé</dd>
 function heuresTxt(o){return o.h?`<dd class="num">${o.h} h</dd>`:o.tp?`<dd>${esc(o.tp.replace('Temps ',''))}</dd>`:'<dd class="na">non précisé</dd>'}
 
 function badges(o,x,dejaIci){const b=[];
+  if(liste==="vero"&&crecheVero(o)==="publique")b.push('<span class="b b-src">Crèche publique</span>');
   if(estNouveau(o))b.push('<span class="b b-new">Nouveau</span>');
   if(arelancer(x))b.push('<span class="b b-rel">À relancer</span>');
   if(o.smin!=null)b.push('<span class="b b-sal">Salaire affiché</span>');
@@ -1033,6 +1067,15 @@ function rendre(){
   rendreTuiles(base);rendreFiltres(base);etiquettesActives();
   const avec=base.map(o=>[o,statutDe(o,liste)]).filter(([o,x])=>passe(o,x));
   avec.sort((a,b)=>TRIS[F.tri](a[0],b[0]));
+  if(liste==='vero'&&F.tri==='date'){
+    const creches=avec.filter(([o])=>crecheVero(o)==='publique'||/creche/.test(norm(o.t+' '+o.e)));
+    creches.sort(([a],[b])=>Number(crecheVero(b)==='publique')-Number(crecheVero(a)==='publique'));
+    let index=0;
+    for(let i=0;i<avec.length;i++){
+      const o=avec[i][0];
+      if(crecheVero(o)==='publique'||/creche/.test(norm(o.t+' '+o.e)))avec[i]=creches[index++];
+    }
+  }
   const postules=new Set(base.filter(o=>['postule','entretien','refuse'].includes(statutDe(o,liste).s)).map(o=>norm(o.e)).filter(Boolean));
   const deja=(o,x)=>!['postule','entretien','refuse'].includes(x.s)&&o.e&&postules.has(norm(o.e));
   const n=avec.length,vis=avec.slice(0,limite);
